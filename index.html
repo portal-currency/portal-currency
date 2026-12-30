@@ -144,23 +144,28 @@
     border-radius:99px;padding:3px 7px;flex:0 0 auto;unicode-bidi:isolate}
 
   /* Icon tiles: circular flags / coins like Chand */
-  .badge{width:42px;height:42px;border-radius:50%;position:relative;overflow:hidden;flex:0 0 auto;
+  .badge{width:42px;height:42px;aspect-ratio:1/1;border-radius:50%;position:relative;overflow:hidden;flex:0 0 auto;
     display:grid;place-items:center;background:var(--fill);color:var(--purple);
     font-weight:800;font-size:11px;letter-spacing:-.02em;direction:ltr}
   .badge.gold{background:#FBF3D5;color:#92600A}
   @media (prefers-color-scheme:dark){body:not(.theme-light) .badge.gold{background:#33270C;color:#F5C542}}
   body.theme-dark .badge.gold{background:#33270C;color:#F5C542}
   .badge svg{width:22px;height:22px}
-  .badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card)}
+  .badge img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;
+    object-fit:cover;object-position:center;background:var(--card)}
   .badge img.contain{object-fit:contain;padding:5px;background:var(--fill)}
   body.theme-light .badge img.white-logo{filter:invert(1)}
   @media (prefers-color-scheme:light){body:not(.theme-dark) .badge img.white-logo{filter:invert(1)}}
 
   /* Gift tiles */
   .gift-tile{padding:10px 10px 15px;min-height:0}
-  .gift-img{position:relative;height:112px;border-radius:16px;overflow:hidden;background:var(--fill);
+  /* Gift/NFT artwork is square (1500x1500): the frame is square too, so the
+     image fits the card exactly with no top/bottom crop and every card in
+     the grid lines up at the same height. */
+  .gift-img{position:relative;width:100%;aspect-ratio:1/1;flex:0 0 auto;border-radius:16px;overflow:hidden;background:var(--fill);
     display:grid;place-items:center;color:var(--purple);font-weight:800;font-size:18px;direction:ltr}
-  .gift-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .gift-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;
+    object-fit:cover;object-position:center}
   .gift-img .star{position:absolute;z-index:2;top:6px;inset-inline-end:6px;background:rgba(0,0,0,.32);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;opacity:1;border-radius:50%}
   .gift-tile .tile-name,.gift-tile .tile-sub{padding-inline:6px}
@@ -177,9 +182,10 @@
   .detail-card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);
     padding:16px;max-width:560px;margin:0 auto}
   .detail-img{position:relative;border-radius:18px;overflow:hidden;background:var(--fill);
-    aspect-ratio:1/1;max-height:380px;width:100%;display:grid;place-items:center;
+    aspect-ratio:1/1;width:min(100%,380px);margin-inline:auto;display:grid;place-items:center;
     color:var(--purple);font-weight:800;font-size:34px;direction:ltr;text-align:center}
-  .detail-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .detail-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;
+    object-fit:cover;object-position:center}
   .detail-img img.pixel{image-rendering:pixelated}
   .detail-img .star{position:absolute;z-index:2;top:10px;inset-inline-end:10px;
     background:rgba(0,0,0,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -211,9 +217,10 @@
     padding:12px;cursor:pointer;background:var(--card)}
   .result-card:active{transform:scale(.99)}
   .result-img{position:relative;border-radius:15px;overflow:hidden;background:var(--fill);
-    aspect-ratio:1/1;max-height:340px;display:grid;place-items:center;color:var(--purple);
+    aspect-ratio:1/1;width:min(100%,340px);margin-inline:auto;display:grid;place-items:center;color:var(--purple);
     font-weight:800;font-size:28px;direction:ltr;text-align:center;padding:12px}
-  .result-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .result-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;
+    object-fit:cover;object-position:center}
   .result-img img.pixel{image-rendering:pixelated}
   .result-img .unavail{font-size:14px;font-weight:700;color:var(--muted);line-height:1.8}
   .result-name{font-size:19px;font-weight:800;margin:13px 4px 1px;line-height:1.4;overflow-wrap:break-word}
@@ -322,7 +329,8 @@
     padding:0 13px;min-height:38px;font-size:13px;font-weight:700;color:var(--muted);
     cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
     transition:background .15s ease,color .15s ease,transform .15s ease}
-  .inf-chip img{width:18px;height:18px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  .inf-chip img{width:18px;height:18px;aspect-ratio:1/1;max-width:none;display:block;
+    border-radius:50%;object-fit:cover;object-position:center;flex:0 0 auto}
   .inf-chip:active{transform:scale(.96)}
   .inf-chip.on{background:var(--purple);color:#fff}
   @media (prefers-color-scheme:dark){body:not(.theme-light) .inf-chip.on{color:#22103F}}
@@ -969,9 +977,22 @@ var FLAGS = {USD:"us",EUR:"eu",AED:"ae",GBP:"gb",TRY:"tr",CNY:"cn",RUB:"ru",TOMA
  SAR:"sa",QAR:"qa",KWD:"kw",JPY:"jp",CHF:"ch",CAD:"ca",AUD:"au",INR:"in"};
 var LANGS = [{code:"fa",name:"فارسی",sub:"Persian"},{code:"en",name:"English",sub:"English"},
  {code:"ar",name:"العربية",sub:"Arabic"},{code:"ru",name:"Русский",sub:"Russian"}];
+/* Flags are purpose-drawn circular icons (square, emblem already centred),
+   so a centre crop never pushes an off-centre emblem to one side the way
+   cropping the rectangular flag did (e.g. Türkiye's crescent). If that host
+   fails, fall back to the rectangular flag with a per-flag focal point that
+   keeps the emblem in frame. */
+var FLAG_POS = {us:"0% 50%",ae:"18% 50%",tr:"18% 50%",cn:"0% 50%",
+  qa:"18% 50%",kw:"12% 50%",au:"0% 50%"};
+function flagImg(cc){
+  return '<img src="https://hatscripts.github.io/circle-flags/flags/'+cc+'.svg" alt="" loading="lazy" '+
+    'onerror="if(!this.dataset.f){this.dataset.f=1;this.style.objectPosition=\''+
+    (FLAG_POS[cc] || "50% 50%")+'\';this.src=\'https://flagcdn.com/w160/'+cc+
+    '.png\'}else{this.remove()}">';
+}
 function flagTile(code){
   return '<div class="badge flag">'+esc(state.lang==="en" ? code : NAMES[code][state.lang].charAt(0))+
-    '<img src="https://flagcdn.com/w80/'+FLAGS[code]+'.png" alt="" loading="lazy" onerror="this.remove()"></div>';
+    flagImg(FLAGS[code])+'</div>';
 }
 function coinTile(c){
   var white = (c.id === "ripple") ? " white-logo" : "";
@@ -2064,7 +2085,7 @@ function inflationChart(sel, pctSign){
   var h = '<div class="card inf-chart-card '+cls+'" id="inflChartCard">' +
     '<div class="inf-chart-head">' +
       '<div class="badge flag">'+esc(COUNTRY_NAMES[sel.code][state.lang].charAt(0))+
-        '<img src="https://flagcdn.com/w80/'+COUNTRY_FLAGS[sel.code]+'.png" alt="" loading="lazy" onerror="this.remove()"></div>' +
+        flagImg(COUNTRY_FLAGS[sel.code])+'</div>' +
       '<div class="inf-chart-title"><b>'+esc(COUNTRY_NAMES[sel.code][state.lang])+"</b>" +
         "<span>"+esc(it.trend + rangeLbl)+"</span></div>" +
       '<div class="inf-chart-latest"><b><bdi>'+esc(fmt(sel.value, sel.iran?1:2))+pctSign+"</bdi></b>" +
@@ -2168,7 +2189,7 @@ function inflationHtml(){
   h += '<div class="inf-chips">' + list.map(function(c){
     return '<button type="button" class="inf-chip'+(c.code===sel.code?" on":"")+
       '" data-infl="'+c.code+'" data-infl-src="chip" aria-pressed="'+(c.code===sel.code)+'">' +
-      '<img src="https://flagcdn.com/w40/'+COUNTRY_FLAGS[c.code]+'.png" alt="" loading="lazy" onerror="this.remove()">' +
+      flagImg(COUNTRY_FLAGS[c.code]) +
       esc(COUNTRY_SHORT[c.code][state.lang]) + "</button>";
   }).join("") + "</div>";
   h += inflationChart(sel, pctSign);
@@ -2179,7 +2200,7 @@ function inflationHtml(){
     h += '<button type="button" class="inf-row '+inflLevel(c.value)+(c.code===sel.code?" on":"")+
       '" data-infl="'+c.code+'" data-infl-src="row" aria-pressed="'+(c.code===sel.code)+'">' +
       '<span class="badge flag">'+esc(COUNTRY_NAMES[c.code][state.lang].charAt(0))+
-        '<img src="https://flagcdn.com/w80/'+COUNTRY_FLAGS[c.code]+'.png" alt="" loading="lazy" onerror="this.remove()"></span>' +
+        flagImg(COUNTRY_FLAGS[c.code])+'</span>' +
       '<span class="inf-main"><span class="inf-name">'+esc(COUNTRY_NAMES[c.code][state.lang])+"</span>" +
         (c.iran ? '<span class="inf-src">'+esc(it.iranSource)+"</span>" : "") +
         '<span class="inf-bar"><i style="width:'+w.toFixed(1)+'%"></i></span></span>' +
