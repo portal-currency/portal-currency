@@ -39,8 +39,9 @@
     --shadow:0 1px 2px rgba(0,0,0,.03),0 10px 30px rgba(0,0,0,.045);
     --material:rgba(249,249,251,.82); color-scheme:light; }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);
+  html{-webkit-text-size-adjust:100%;overflow-x:clip}
+  img{max-width:100%}
+  body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI","Vazirmatn",Tahoma,sans-serif;
     font-variant-numeric:tabular-nums;
     padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
@@ -79,16 +80,17 @@
   .live i{width:7px;height:7px;border-radius:50%;background:#34C759;display:block;animation:pulse 1.8s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hero-grid>*{min-width:0}
   @media(min-width:700px){.hero-grid{grid-template-columns:repeat(3,1fr)}}
   .hero-tile{background:var(--card);border-radius:22px;box-shadow:var(--shadow);
-    padding:16px;min-height:132px;display:flex;flex-direction:column}
+    padding:16px;min-height:132px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
   .hero-tile.wide{grid-column:span 2}
   @media(min-width:700px){.hero-tile.wide{grid-column:auto}}
   .hero-tile .tile-price{font-size:clamp(24px,6.6vw,34px);margin-top:auto}
   .hero-tile .tile-foot{padding-top:14px}
   .hero-tile.wide .tile-price{font-size:clamp(30px,8.4vw,42px)}
   .hero-tile .tile-price.long{font-size:clamp(19px,5.4vw,26px)}
-  .hero-tile .tile-price.xlong{font-size:clamp(16px,4.6vw,21px)}
+  .hero-tile .tile-price.xlong{font-size:clamp(15px,4.2vw,19px)}
 
   /* Sections */
   section{display:none;margin-top:26px}
@@ -130,7 +132,7 @@
   .tile-foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;
     gap:6px 8px;min-width:0;align-items:flex-end}
   .tile-foot .tile-price{margin-top:0;padding-top:0;flex:0 1 auto;min-width:0}
-  .tile-foot .pill{margin-top:0}
+  .tile-foot .pill{margin-top:0;align-self:flex-end;margin-bottom:3px;white-space:nowrap}
   .tile-price small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
   .pill{display:inline-flex;align-items:center;align-self:flex-start;margin-top:7px;
     font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;unicode-bidi:isolate}
@@ -142,7 +144,7 @@
   /* Icon tiles: circular flags / coins like Chand */
   .badge{width:42px;height:42px;border-radius:50%;position:relative;overflow:hidden;flex:0 0 auto;
     display:grid;place-items:center;background:var(--fill);color:var(--purple);
-    font-weight:800;font-size:12px;direction:ltr}
+    font-weight:800;font-size:11px;letter-spacing:-.02em;direction:ltr}
   .badge.gold{background:#FBF3D5;color:#92600A}
   @media (prefers-color-scheme:dark){body:not(.theme-light) .badge.gold{background:#33270C;color:#F5C542}}
   body.theme-dark .badge.gold{background:#33270C;color:#F5C542}
@@ -179,7 +181,7 @@
   /* iOS search field */
   .search{width:100%;border:0;background-color:var(--fill);border-radius:12px;
     -webkit-appearance:none;appearance:none;color:var(--ink);
-    padding:0 16px;padding-inline-start:40px;font-size:16px;outline:none;margin-bottom:14px;
+    padding:0 16px;padding-inline-start:40px;padding-inline-end:14px;font-size:16px;outline:none;margin-bottom:14px;
     min-height:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-size:18px;background-position:13px center}
   html[dir="rtl"] .search{background-position:right 13px center}
@@ -198,6 +200,7 @@
   .stat{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
   .stat .k{font-size:13px;color:var(--muted);font-weight:600}
   .stat{min-width:0}
+  .stat{overflow:hidden}
   .stat .v{font-size:clamp(21px,6vw,27px);font-weight:800;letter-spacing:-.025em;margin-top:7px;
     unicode-bidi:isolate;overflow-wrap:break-word;line-height:1.3}
   .stat .s{font-size:13px;font-weight:600;margin-top:5px;line-height:1.6;overflow-wrap:break-word}
@@ -211,7 +214,7 @@
   .gauge-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:9px}
 
   /* Inflation by country */
-  .inf-head{margin:30px 4px 12px}
+  .inf-head{margin:4px 4px 12px}
   .inf-head h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
   .inf-head span{display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:3px}
   .inf-row{display:flex;align-items:center;gap:12px;padding:13px 16px;position:relative;min-height:66px}
@@ -222,8 +225,8 @@
   .inf-name{font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:break-word}
   .inf-bar{height:6px;border-radius:99px;background:var(--fill);margin-top:8px;overflow:hidden}
   .inf-bar i{display:block;height:100%;border-radius:99px}
-  .inf-val{text-align:end;flex:0 0 auto}
-  .inf-pct{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;unicode-bidi:isolate}
+  .inf-val{text-align:end;flex:0 0 auto;min-width:62px}
+  .inf-pct{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;unicode-bidi:isolate;white-space:nowrap}
   .inf-year{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;unicode-bidi:isolate}
   .inf-row.low .inf-pct{color:var(--up)} .inf-row.low .inf-bar i{background:#34C759}
   .inf-row.mid .inf-pct{color:#E68600} .inf-row.mid .inf-bar i{background:#FF9500}
@@ -242,7 +245,7 @@
   .conv-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:16px}
   .conv select{width:100%;min-width:0;border:0;background:var(--fill);border-radius:14px;
     padding:0 10px;font-weight:700;font-size:13.5px;outline:none;min-height:52px;cursor:pointer;
-    text-overflow:ellipsis}
+    text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
   .swap{width:46px;height:52px;min-height:52px;border-radius:50%;border:0;background:var(--purple);
     color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s ease}
   .swap:active{transform:rotate(180deg) scale(.94)}
@@ -274,20 +277,32 @@
   .set-row.on .check{background:var(--purple);border-color:var(--purple);color:#fff}
   .check svg{width:13px;height:13px}
 
+  /* Segmented control inside the Market tab */
+  .seg{display:flex;gap:2px;background:var(--fill);border-radius:13px;padding:3px;margin:0 0 16px}
+  .seg button{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;
+    padding:0 4px;min-height:40px;cursor:pointer;color:var(--muted);
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+  .seg button.on{background:var(--card);color:var(--ink);
+    box-shadow:0 2px 8px rgba(0,0,0,.10),0 .5px 1px rgba(0,0,0,.06)}
+  .seg button:active{transform:scale(.97)}
+  .seg-sub{font-size:13.5px;color:var(--muted);font-weight:500;margin:0 4px 12px;line-height:1.6}
+
   /* Bottom tab bar — iOS style */
   nav{position:fixed;left:0;right:0;bottom:0;z-index:30;
     padding:7px 6px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:var(--material);backdrop-filter:blur(20px) saturate(180%);
     -webkit-backdrop-filter:blur(20px) saturate(180%);border-top:.5px solid var(--line)}
-  .nav-in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+  .nav-in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
   nav button{border:0;background:transparent;border-radius:12px;padding:5px 1px 3px;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);
-    font-size:9.5px;font-weight:600;min-height:50px;letter-spacing:-.02em;min-width:0;
+    font-size:11px;font-weight:600;min-height:52px;letter-spacing:-.02em;min-width:0;
     transition:color .15s ease,transform .15s ease}
   nav button:active{transform:scale(.93)}
-  nav button svg{width:23px;height:23px}
+  nav button svg{width:24px;height:24px}
   nav button span{max-width:100%;white-space:nowrap;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
-  @media (max-width:430px){nav button{font-size:9px;padding-inline:0}}
+  @media (max-width:380px){nav button{font-size:10.5px}.seg button{font-size:12.5px}}
   nav button.on{color:var(--purple)}
   button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
   @media (max-width:360px){
@@ -297,6 +312,9 @@
     .badge{width:38px;height:38px}
     .star{width:30px;height:30px;min-height:30px}
     .sec-head h2{font-size:26px}
+    .seg button{font-size:12px;padding-inline:2px}
+    .inf-row{gap:9px;padding-inline:13px}
+    .inf-row::after{inset-inline-start:58px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -336,10 +354,8 @@
     <div class="hero-grid" id="heroGrid"></div>
   </div>
 
-  <section id="tab-favorites"></section>
   <section id="tab-prices" class="on"></section>
-  <section id="tab-crypto"></section>
-  <section id="tab-gifts"></section>
+  <section id="tab-favorites"></section>
   <section id="tab-market"></section>
   <section id="tab-converter"></section>
   <section id="tab-settings"></section>
@@ -458,6 +474,11 @@ var INFL_T = {
  ru:{title:"Инфляция по странам",sub:"Годовая инфляция потребительских цен",yearSuffix:"",
   note:"Инфляцию не измеряют ежедневно: официальные данные публикуются ежемесячно, а годовой показатель — основной. Источник: Всемирный банк; для каждой страны показан последний опубликованный год, данные обновляются автоматически при выходе новых."}
 };
+var SEG_T = {
+ fa:{crypto:"کریپتو",gifts:"گیفت‌ها",overview:"شاخص‌ها",inflation:"تورم"},
+ en:{crypto:"Crypto",gifts:"Gifts",overview:"Overview",inflation:"Inflation"},
+ ar:{crypto:"كريبتو",gifts:"الهدايا",overview:"المؤشرات",inflation:"التضخم"},
+ ru:{crypto:"Крипто",gifts:"Подарки",overview:"Обзор",inflation:"Инфляция"}};
 var COUNTRY_NAMES = {
  US:{fa:"آمریکا",en:"United States",ar:"الولايات المتحدة",ru:"США"},
  IR:{fa:"ایران",en:"Iran",ar:"إيران",ru:"Иран"},
@@ -544,7 +565,7 @@ var INFLATION_SNAPSHOT = [
   {code:"RU",value:8.72,year:2025},{code:"GB",value:3.88,year:2025},
   {code:"US",value:2.95,year:2024},{code:"EU",value:2.47,year:2025},
   {code:"AE",value:1.25,year:2025},{code:"CN",value:0.06,year:2025}];
-var state = { lang:(tgDefaultLang() || "fa"), base:"USD", tab:"prices", theme:"auto", favs:{},
+var state = { lang:(tgDefaultLang() || "fa"), base:"USD", tab:"prices", marketSeg:"crypto", theme:"auto", favs:{},
   rates:SNAPSHOT.rates, goldOz:SNAPSHOT.goldOz, crypto:SNAPSHOT.crypto, iran:IRAN_SNAPSHOT,
   inflation:INFLATION_SNAPSHOT,
   gifts:SNAPSHOT.gifts, fng:SNAPSHOT.fng, global:SNAPSHOT.global,
@@ -881,8 +902,6 @@ function updatedStr(){
 var NAV_ICONS = {
  favorites:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>',
  prices:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>',
- crypto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2.5 2.5 0 0 1 0 5h-4zm0 5h4.5a2.5 2.5 0 0 1 0 5H9.5zM11 5.5v2M11 16.5v2"/></svg>',
- gifts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.6C7.5 3 12 3.4 12 8zm0 0s4.5.2 4.5-2.6C16.5 3 12 3.4 12 8z"/></svg>',
  market:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
  converter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 17l-3.5-3.5M7 17l3.5-3.5M17 20V7M17 7l-3.5 3.5M17 7l3.5 3.5"/></svg>',
  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>'
@@ -901,10 +920,10 @@ function renderChrome(){
     (state.liveOk ? t().live : (state.anyOk ? t().snapshot : t().offline));
   document.getElementById("liveDot").style.background =
     state.liveOk && !state.loading ? "#34D399" : (state.anyOk ? "#F59E0B" : "#8A8A96");
-  var tabs = ["favorites","prices","crypto","gifts","market","converter","settings"];
+  var tabs = ["prices","favorites","market","converter","settings"];
   var navLbl = {
-    fa:{favorites:"علاقه‌مندی",crypto:"کریپتو",converter:"مبدل",settings:"تنظیمات"},
-    ar:{favorites:"المفضلة",crypto:"كريبتو",gifts:"الهدايا",converter:"المحوّل",settings:"الإعدادات"},
+    fa:{favorites:"علاقه‌مندی",converter:"مبدل",settings:"تنظیمات"},
+    ar:{favorites:"المفضلة",converter:"المحوّل",settings:"الإعدادات"},
     ru:{favorites:"Избранное",converter:"Конвертер",settings:"Настройки"},
     en:{}}[state.lang] || {};
   document.getElementById("nav").innerHTML = tabs.map(function(tab){
@@ -1061,60 +1080,51 @@ function renderPrices(){
   el.innerHTML = h;
 }
 
-/* ---------- Render: crypto ---------- */
-function renderCrypto(){
-  var el = document.getElementById("tab-crypto");
-  var h = secHead(t().crypto, t().topCrypto);
+/* ---------- Market tab segments: crypto / gifts / overview / inflation ---------- */
+function cryptoHtml(){
+  var h = '<p class="seg-sub">'+esc(t().topCrypto)+"</p>";
   h += '<input class="search" id="cryptoSearch" type="search" placeholder="'+esc(t().searchCrypto)+
        '" value="'+esc(state.cryptoQ)+'">';
-  if (state.loading && !state.crypto) { el.innerHTML = h + skeleton(8); bindSearch(); return; }
-  if (state.err.crypto && !state.crypto) { el.innerHTML = h + errBox(); bindSearch(); return; }
+  if (state.loading && !state.crypto) return h + skeleton(8);
+  if (state.err.crypto && !state.crypto) return h + errBox();
   var q = state.cryptoQ.trim().toLowerCase();
   var list = (state.crypto||[]).filter(function(c){
     return !q || c.name.toLowerCase().indexOf(q)>-1 || c.symbol.toLowerCase().indexOf(q)>-1 ||
       coinName(c).toLowerCase().indexOf(q)>-1;
   });
-  if (!list.length) { el.innerHTML = h + '<div class="card"><div class="empty">'+esc(t().noResult)+"</div></div>"; bindSearch(); return; }
+  if (!list.length) return h + '<div class="card"><div class="empty">'+esc(t().noResult)+"</div></div>";
   h += '<div class="tile-grid">';
   list.forEach(function(c, i){ h += cryptoRow(c, c.market_cap_rank||i+1); });
-  h += "</div>";
-  el.innerHTML = h; bindSearch();
+  return h + "</div>";
 }
 function bindSearch(){
   var cs = document.getElementById("cryptoSearch");
-  if (cs) cs.addEventListener("input", function(){ state.cryptoQ = cs.value; renderCryptoKeepFocus("cryptoSearch"); });
+  if (cs) cs.addEventListener("input", function(){ state.cryptoQ = cs.value; renderMarketKeepFocus("cryptoSearch"); });
   var gs = document.getElementById("giftSearch");
-  if (gs) gs.addEventListener("input", function(){ state.giftQ = gs.value; renderGiftsKeepFocus(); });
+  if (gs) gs.addEventListener("input", function(){ state.giftQ = gs.value; renderMarketKeepFocus("giftSearch"); });
 }
-function renderCryptoKeepFocus(id){
-  renderCrypto();
+function renderMarketKeepFocus(id){
+  renderMarket();
   var el = document.getElementById(id);
-  if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-}
-function renderGiftsKeepFocus(){
-  renderGifts();
-  var el = document.getElementById("giftSearch");
-  if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  if (el){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} }
 }
 
-/* ---------- Render: gifts ---------- */
-function renderGifts(){
-  var el = document.getElementById("tab-gifts");
-  var h = secHead(t().gifts, t().giftsFloor);
+function giftsHtml(){
+  var h = '<p class="seg-sub">'+esc(t().giftsFloor)+"</p>";
   h += '<input class="search" id="giftSearch" type="search" placeholder="'+esc(t().searchGifts)+
        '" value="'+esc(state.giftQ)+'">';
-  if (state.loading && !state.gifts) { el.innerHTML = h + skeleton(8); bindSearch(); return; }
-  if (state.err.gifts && !state.gifts) { el.innerHTML = h + errBox(); bindSearch(); return; }
+  if (state.loading && !state.gifts) return h + skeleton(8);
+  if (state.err.gifts && !state.gifts) return h + errBox();
   var q = state.giftQ.trim().toLowerCase();
   var items = giftItems().filter(function(g){
     return !q || g.name.toLowerCase().indexOf(q)>-1 || g.key.indexOf(q)>-1;
   });
-  if (!items.length) { el.innerHTML = h + '<div class="card"><div class="empty">'+esc(t().noResult)+"</div></div>"; bindSearch(); return; }
+  if (!items.length) return h + '<div class="card"><div class="empty">'+esc(t().noResult)+"</div></div>";
   h += '<div class="tile-grid">';
   items.forEach(function(g, i){ h += giftRow(g, i+1); });
   h += "</div>";
   h += '<p class="note">'+esc(t().giftsNote(state.gifts.date||""))+"</p>";
-  el.innerHTML = h; bindSearch();
+  return h;
 }
 
 /* ---------- Render: market ---------- */
@@ -1147,10 +1157,8 @@ function inflationHtml(){
   h += '</div><p class="note">'+esc(it.note)+"</p>";
   return h;
 }
-function renderMarket(){
-  var el = document.getElementById("tab-market");
-  var h = secHead(t().market, updatedStr());
-  if (state.loading && !state.fng && !state.global) { el.innerHTML = h + skeleton(4) + inflationHtml(); return; }
+function overviewHtml(){
+  if (state.loading && !state.fng && !state.global) return skeleton(4);
   var cards = "";
   if (state.fng) {
     var v = parseInt(state.fng.value, 10);
@@ -1166,7 +1174,7 @@ function renderMarket(){
     var totalUsd = g.total_market_cap && g.total_market_cap.usd;
     var chg = g.market_cap_change_percentage_24h_usd;
     cards += '<div class="stat"><div class="k">'+esc(t().totalMcap)+'</div>' +
-      '<div class="v">'+fmtCompact(usdToBase(totalUsd))+" "+unitLabel()+"</div>" +
+      '<div class="v"><bdi>'+fmtCompact(usdToBase(totalUsd))+" "+esc(unitLabel())+"</bdi></div>" +
       '<div class="s '+pctCls(chg)+'">'+fmtPct(chg)+" · "+esc(t().change24)+"</div></div>";
     var dom = g.market_cap_percentage || {};
     cards += '<div class="stat"><div class="k">'+esc(t().btcDom)+'</div>' +
@@ -1186,11 +1194,27 @@ function renderMarket(){
         '<div class="v" style="font-size:21px">'+esc(coinName(c))+
         (state.lang==="en" ? ' <span style="color:var(--muted);font-size:14px">'+esc(c.symbol.toUpperCase())+"</span>" : "")+"</div>" +
         '<div class="s '+pctCls(c.price_change_percentage_24h)+'">'+fmtPct(c.price_change_percentage_24h)+
-        ' · '+fmt(coinInBase(c).value)+" "+unitLabel()+"</div></div>";
+        ' · <bdi>'+fmt(coinInBase(c).value)+" "+esc(unitLabel())+"</bdi></div></div>";
     });
   }
-  if (!cards) { el.innerHTML = h + errBox() + inflationHtml(); return; }
-  el.innerHTML = h + '<div class="grid2">' + cards + "</div>" + inflationHtml();
+  if (!cards) return errBox();
+  return '<div class="grid2">' + cards + "</div>";
+}
+function renderMarket(){
+  var el = document.getElementById("tab-market");
+  var seg = SEG_T[state.lang];
+  var h = secHead(t().market, updatedStr());
+  h += '<div class="seg" role="tablist">' +
+    ["crypto","gifts","overview","inflation"].map(function(k){
+      return '<button type="button" role="tab" data-seg="'+k+'" aria-selected="'+(state.marketSeg===k)+
+        '" class="'+(state.marketSeg===k?"on":"")+'">'+esc(seg[k])+"</button>";
+    }).join("") + "</div>";
+  h += state.marketSeg==="gifts" ? giftsHtml()
+     : state.marketSeg==="overview" ? overviewHtml()
+     : state.marketSeg==="inflation" ? inflationHtml()
+     : cryptoHtml();
+  el.innerHTML = h;
+  bindSearch();
 }
 
 /* ---------- Render: converter ---------- */
@@ -1333,8 +1357,8 @@ function loadSettings(done){
 }
 function renderAll(){
   applyTheme();
-  renderChrome(); renderHero(); renderFavorites(); renderPrices(); renderCrypto();
-  renderGifts(); renderMarket(); renderConverter(); renderSettings();
+  renderChrome(); renderHero(); renderFavorites(); renderPrices();
+  renderMarket(); renderConverter(); renderSettings();
 }
 
 /* ---------- Events ---------- */
@@ -1347,6 +1371,13 @@ document.getElementById("tab-settings").addEventListener("click", function(e){
   else if (tb) state.theme = tb.getAttribute("data-set-theme");
   else return;
   saveSettings(); renderAll();
+});
+document.getElementById("tab-market").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-seg]"); if (!b) return;
+  if (state.marketSeg === b.getAttribute("data-seg")) return;
+  state.marketSeg = b.getAttribute("data-seg");
+  renderMarket();
+  window.scrollTo({top:0, behavior:"smooth"});
 });
 document.getElementById("nav").addEventListener("click", function(e){
   var b = e.target.closest("button[data-tab]"); if (!b) return;
