@@ -101,6 +101,8 @@
   .sec-head span{display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:3px}
   .card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
   .note{font-size:12.5px;color:var(--muted);font-weight:500;margin:14px 6px 0;line-height:1.75}
+  .source-cite{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:11.5px;
+    color:var(--muted);font-weight:500;margin:8px 6px 0;line-height:1.65;overflow-wrap:break-word}
   .err{padding:24px 18px;text-align:center;color:var(--muted);font-weight:500;font-size:14px;line-height:1.8}
   .err button{margin-top:10px;border:0;background:var(--purple);color:#fff;font-weight:700;
     border-radius:12px;padding:0 22px;cursor:pointer}
@@ -468,17 +470,19 @@ var IRAN_T = {
 var INFL_T = {
  fa:{title:"تورم کشورها",sub:"تورم سالانهٔ شاخص قیمت مصرف‌کننده",yearSuffix:" میلادی",
   iranPeriod:"آذر ۱۴۰۵",iranSource:"منبع: مرکز آمار ایران",
-  note:"منبع بقیهٔ کشورها: بانک جهانی، تورم سالانهٔ شاخص قیمت مصرف‌کننده؛ سال داده کنار هر کشور نوشته شده و با انتشار دادهٔ جدید خودکار به‌روز می‌شود. ایران جداست: منبع آن مرکز آمار ایران است — گزارش شاخص قیمت مصرف‌کنندهٔ آذر ۱۴۰۵ (منتشرشده در ۸ دی ۱۴۰۵): تورم سالانهٔ ۱۲ماهه ۸۳٫۴٪، نقطه‌به‌نقطه ۹۴٫۹٪، ماهانه ۶٫۳٪ و تورم نقطه‌به‌نقطهٔ خوراکی‌ها ۱۱۹٫۲٪. تورم روزانه اندازه‌گیری نمی‌شود؛ آمار رسمی ماهانه منتشر می‌شود."},
+  detail:"ایران — تورم سالانهٔ ۱۲ماهه ۸۳٫۴٪، نقطه‌به‌نقطه ۹۴٫۹٪، ماهانه ۶٫۳٪ و تورم نقطه‌به‌نقطهٔ خوراکی‌ها ۱۱۹٫۲٪."},
  en:{title:"Inflation by country",sub:"Annual consumer-price inflation",yearSuffix:"",
   iranPeriod:"Azar 1405 · Dec 2026",iranSource:"Source: Statistical Centre of Iran",
-  note:"Other countries — source: World Bank, annual consumer-price inflation; each row shows its data year and updates automatically when new data is released. Iran is separate: source is the Statistical Centre of Iran — CPI report for Azar 1405 (December 2026, published 8 Dey 1405): 12-month annual inflation 83.4%, point-to-point 94.9%, monthly 6.3%, food point-to-point 119.2%. Inflation isn't measured daily; official CPI is published monthly."},
+  detail:"Iran — 12-month annual inflation 83.4%, point-to-point 94.9%, monthly 6.3%, food point-to-point 119.2%."},
  ar:{title:"التضخم حسب الدولة",sub:"التضخم السنوي لأسعار المستهلك",yearSuffix:"",
   iranPeriod:"آذر ١٤٠٥ · ديسمبر ٢٠٢٦",iranSource:"المصدر: مركز الإحصاء الإيراني",
-  note:"بقية الدول — المصدر: البنك الدولي، التضخم السنوي لأسعار المستهلك؛ وسنة البيانات مكتوبة بجانب كل دولة وتُحدَّث تلقائياً عند صدور بيانات جديدة. إيران منفصلة: مصدرها مركز الإحصاء الإيراني — تقرير مؤشر أسعار المستهلك لشهر آذر ١٤٠٥ (ديسمبر ٢٠٢٦، نُشر في ٨ دي ١٤٠٥): التضخم السنوي لاثني عشر شهراً ٨٣٫٤٪، ونقطة إلى نقطة ٩٤٫٩٪، والشهري ٦٫٣٪، وتضخم الغذاء نقطة إلى نقطة ١١٩٫٢٪. لا يُقاس التضخم يومياً؛ تُنشر الإحصاءات الرسمية شهرياً."},
+  detail:"إيران — التضخم السنوي لاثني عشر شهراً ٨٣٫٤٪، ونقطة إلى نقطة ٩٤٫٩٪، والشهري ٦٫٣٪، وتضخم الغذاء نقطة إلى نقطة ١١٩٫٢٪."},
  ru:{title:"Инфляция по странам",sub:"Годовая инфляция потребительских цен",yearSuffix:"",
   iranPeriod:"Азар 1405 · дек. 2026",iranSource:"Источник: Статистический центр Ирана",
-  note:"Остальные страны — источник: Всемирный банк, годовая инфляция потребительских цен; год данных указан у каждой страны и обновляется автоматически при выходе новых данных. Иран отдельно: источник — Статистический центр Ирана, отчёт по ИПЦ за азар 1405 (декабрь 2026, опубликован 8 дея 1405): годовая инфляция за 12 месяцев — 83,4%, «точка к точке» — 94,9%, месячная — 6,3%, продовольственная «точка к точке» — 119,2%. Инфляцию не измеряют ежедневно: официальные данные публикуются ежемесячно."}
+  detail:"Иран — годовая инфляция за 12 месяцев: 83,4%, «точка к точке»: 94,9%, месячная: 6,3%, продовольственная «точка к точке»: 119,2%."}
 };
+/* Full source citation, shown in English in every UI language. */
+var INFL_SOURCE_EN = "Source: Statistical Centre of Iran (SCI) — Consumer Price Index (CPI) Report, Azar 1405 (December 2026), published 8 Dey 1405 (Iran). World Bank — World Development Indicators, Inflation, consumer prices (annual %), indicator FP.CPI.TOTL.ZG (other countries).";
 var SEG_T = {
  fa:{crypto:"کریپتو",gifts:"گیفت‌ها",overview:"شاخص‌ها",inflation:"تورم"},
  en:{crypto:"Crypto",gifts:"Gifts",overview:"Overview",inflation:"Inflation"},
@@ -1170,7 +1174,8 @@ function inflationHtml(){
         '<div class="inf-year">'+esc(period)+"</div></div>" +
     "</div>";
   });
-  h += '</div><p class="note">'+esc(it.note)+"</p>";
+  h += '</div><p class="note">'+esc(it.detail)+"</p>" +
+    '<p class="source-cite" dir="ltr" lang="en">'+esc(INFL_SOURCE_EN)+"</p>";
   return h;
 }
 function overviewHtml(){
