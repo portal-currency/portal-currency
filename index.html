@@ -101,8 +101,8 @@
   .sec-head span{display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:3px}
   .card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
   .note{font-size:12.5px;color:var(--muted);font-weight:500;margin:14px 6px 0;line-height:1.75}
-  .source-cite{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:11.5px;
-    color:var(--muted);font-weight:500;margin:8px 6px 0;line-height:1.65;overflow-wrap:break-word}
+  .source-cite{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:10.5px;
+    color:var(--muted);font-weight:500;margin:7px 6px 0;line-height:1.55;overflow-wrap:break-word}
   .err{padding:24px 18px;text-align:center;color:var(--muted);font-weight:500;font-size:14px;line-height:1.8}
   .err button{margin-top:10px;border:0;background:var(--purple);color:#fff;font-weight:700;
     border-radius:12px;padding:0 22px;cursor:pointer}
@@ -236,6 +236,13 @@
   @media (prefers-color-scheme:dark){body:not(.theme-light) .inf-row.mid .inf-pct{color:#FF9F0A}}
   body.theme-dark .inf-row.mid .inf-pct{color:#FF9F0A}
   .inf-row.high .inf-pct{color:var(--down)} .inf-row.high .inf-bar i{background:#FF3B30}
+  .inf-chart-card{padding:16px 16px 12px;margin-bottom:4px}
+  .inf-chart{display:block;width:100%;height:auto;direction:ltr}
+  .inf-chart text{font-family:inherit;direction:ltr;unicode-bidi:isolate}
+  .inf-chart .c-name{font-size:12px;font-weight:600;fill:var(--ink)}
+  .inf-chart .c-val{font-size:12px;font-weight:800;fill:var(--ink)}
+  .inf-chart .c-track{fill:var(--fill)}
+  .inf-chart .c-low{fill:#34C759} .inf-chart .c-mid{fill:#FF9500} .inf-chart .c-high{fill:#FF3B30}
 
   /* Converter */
   .conv{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
@@ -499,6 +506,16 @@ var COUNTRY_NAMES = {
  EU:{fa:"اتحادیه اروپا",en:"European Union",ar:"الاتحاد الأوروبي",ru:"Евросоюз"}
 };
 var COUNTRY_FLAGS = {US:"us",IR:"ir",AE:"ae",TR:"tr",CN:"cn",GB:"gb",RU:"ru",EU:"eu"};
+var COUNTRY_SHORT = {
+ US:{fa:"آمریکا",en:"USA",ar:"أمريكا",ru:"США"},
+ IR:{fa:"ایران",en:"Iran",ar:"إيران",ru:"Иран"},
+ AE:{fa:"امارات",en:"UAE",ar:"الإمارات",ru:"ОАЭ"},
+ TR:{fa:"ترکیه",en:"Türkiye",ar:"تركيا",ru:"Турция"},
+ CN:{fa:"چین",en:"China",ar:"الصين",ru:"Китай"},
+ GB:{fa:"انگلستان",en:"UK",ar:"بريطانيا",ru:"Британия"},
+ RU:{fa:"روسیه",en:"Russia",ar:"روسيا",ru:"Россия"},
+ EU:{fa:"اروپا",en:"EU",ar:"أوروبا",ru:"ЕС"}
+};
 var NAMES = {
  USD:{fa:"دلار آمریکا",en:"US Dollar",ar:"الدولار الأمريكي",ru:"Доллар США"},
  EUR:{fa:"یورو",en:"Euro",ar:"اليورو",ru:"Евро"},
@@ -1150,6 +1167,34 @@ function fgLabel(v){
   var i = v<25?0 : v<45?1 : v<55?2 : v<75?3 : 4;
   return t().fg[i];
 }
+function inflationChart(list, pctSign){
+  /* Crisp SVG bar chart from the same live data, sorted high to low.
+     Linear scale; mirrored in RTL so labels sit at the reading start. */
+  var rtl = (state.lang==="fa" || state.lang==="ar");
+  var W = 360, rowH = 36, H = list.length * rowH;
+  var labelW = 74, valW = 62, gap = 8;
+  var barX = rtl ? valW + gap : labelW + gap;
+  var barW = W - labelW - valW - gap * 2;
+  var max = Math.max.apply(null, list.map(function(c){ return Math.abs(c.value); })) || 1;
+  var s = '<div class="card inf-chart-card"><svg class="inf-chart" dir="ltr" viewBox="0 0 '+W+" "+H+
+    '" role="img" aria-label="'+esc(INFL_T[state.lang].title)+'">';
+  list.forEach(function(c, i){
+    var cls = c.value < 3 ? "c-low" : (c.value < 10 ? "c-mid" : "c-high");
+    var y = i * rowH, cy = y + rowH / 2;
+    var w = Math.max(3, Math.abs(c.value) / max * barW);
+    var bx = rtl ? (barX + barW - w) : barX;
+    var nameX = rtl ? W : 0, nameAnchor = rtl ? "end" : "start";
+    var valX = rtl ? valW : (barX + barW + gap), valAnchor = rtl ? "end" : "start";
+    s += '<text class="c-name" x="'+nameX+'" y="'+cy+'" text-anchor="'+nameAnchor+
+      '" dominant-baseline="middle">'+esc(COUNTRY_SHORT[c.code][state.lang])+"</text>" +
+      '<rect class="c-track" x="'+barX+'" y="'+(cy-8)+'" width="'+barW+'" height="16" rx="8"/>' +
+      '<rect class="'+cls+'" x="'+bx.toFixed(1)+'" y="'+(cy-8)+'" width="'+w.toFixed(1)+'" height="16" rx="8"/>' +
+      '<text class="c-val" x="'+valX.toFixed(1)+'" y="'+cy+'" text-anchor="'+valAnchor+
+      '" dominant-baseline="middle">'+esc(fmt(c.value, c.iran?1:2))+pctSign+"</text>";
+  });
+  return s + "</svg></div>" +
+    '<p class="source-cite" dir="ltr" lang="en">'+esc(INFL_SOURCE_EN)+"</p>";
+}
 function inflationHtml(){
   var it = INFL_T[state.lang];
   var list = (state.inflation || []).slice().sort(function(a,b){ return b.value - a.value; });
@@ -1158,7 +1203,7 @@ function inflationHtml(){
     return h + '<div class="card"><div class="empty">'+esc(t().err)+"</div></div>";
   var max = Math.max.apply(null, list.map(function(c){ return Math.abs(c.value); })) || 1;
   var pctSign = (state.lang==="fa" || state.lang==="ar") ? "٪" : "%";
-  h += '<div class="card">';
+  h += inflationChart(list, pctSign) + '<div class="card" style="margin-top:14px">';
   list.forEach(function(c){
     var cls = c.value < 3 ? "low" : (c.value < 10 ? "mid" : "high");
     var w = Math.max(2, Math.sqrt(Math.abs(c.value) / max) * 100);
@@ -1174,8 +1219,7 @@ function inflationHtml(){
         '<div class="inf-year">'+esc(period)+"</div></div>" +
     "</div>";
   });
-  h += '</div><p class="note">'+esc(it.detail)+"</p>" +
-    '<p class="source-cite" dir="ltr" lang="en">'+esc(INFL_SOURCE_EN)+"</p>";
+  h += '</div><p class="note">'+esc(it.detail)+"</p>";
   return h;
 }
 function overviewHtml(){
