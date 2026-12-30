@@ -210,6 +210,27 @@
   html[dir="ltr"] .gauge-dot{transform:translate(-50%,-50%)}
   .gauge-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:9px}
 
+  /* Inflation by country */
+  .inf-head{margin:30px 4px 12px}
+  .inf-head h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .inf-head span{display:block;font-size:13.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .inf-row{display:flex;align-items:center;gap:12px;padding:13px 16px;position:relative;min-height:66px}
+  .inf-row::after{content:"";position:absolute;bottom:0;inset-inline-start:70px;inset-inline-end:0;
+    height:.5px;background:var(--line)}
+  .inf-row:last-child::after{display:none}
+  .inf-main{flex:1;min-width:0}
+  .inf-name{font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:break-word}
+  .inf-bar{height:6px;border-radius:99px;background:var(--fill);margin-top:8px;overflow:hidden}
+  .inf-bar i{display:block;height:100%;border-radius:99px}
+  .inf-val{text-align:end;flex:0 0 auto}
+  .inf-pct{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;unicode-bidi:isolate}
+  .inf-year{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;unicode-bidi:isolate}
+  .inf-row.low .inf-pct{color:var(--up)} .inf-row.low .inf-bar i{background:#34C759}
+  .inf-row.mid .inf-pct{color:#E68600} .inf-row.mid .inf-bar i{background:#FF9500}
+  @media (prefers-color-scheme:dark){body:not(.theme-light) .inf-row.mid .inf-pct{color:#FF9F0A}}
+  body.theme-dark .inf-row.mid .inf-pct{color:#FF9F0A}
+  .inf-row.high .inf-pct{color:var(--down)} .inf-row.high .inf-bar i{background:#FF3B30}
+
   /* Converter */
   .conv{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
   .conv label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
@@ -427,6 +448,27 @@ var IRAN_T = {
  ru:{market:"Рынок Ирана",free:"Свободный рынок Ирана",gold18:"Золото 18 карат (грамм)",coin:"Монета Эмами",
   note:"Доллар, золото 18 карат, монета Эмами и Тезер — по ценам рынка Ирана; остальные валюты — по мировым справочным курсам, обновляются ежедневно."}
 };
+var INFL_T = {
+ fa:{title:"تورم کشورها",sub:"تورم سالانهٔ قیمت مصرف‌کننده",yearSuffix:" میلادی",
+  note:"تورم روزانه اندازه‌گیری نمی‌شود؛ آمار رسمی ماهانه منتشر می‌شود و نرخ سالانه معیار اصلی است. منبع: بانک جهانی — برای هر کشور آخرین سال منتشرشده نمایش داده می‌شود و با انتشار دادهٔ جدید، خودکار به‌روز می‌شود."},
+ en:{title:"Inflation by country",sub:"Annual consumer-price inflation",yearSuffix:"",
+  note:"Inflation isn't measured daily — official CPI is published monthly and the annual rate is the standard measure. Source: World Bank; each country shows its latest published year and updates automatically when new data is released."},
+ ar:{title:"التضخم حسب الدولة",sub:"التضخم السنوي لأسعار المستهلك",yearSuffix:"",
+  note:"لا يُقاس التضخم يومياً؛ تُنشر إحصاءات الأسعار الرسمية شهرياً والمعدل السنوي هو المعيار الأساسي. المصدر: البنك الدولي — تُعرض لكل دولة أحدث سنة منشورة وتُحدَّث تلقائياً عند صدور بيانات جديدة."},
+ ru:{title:"Инфляция по странам",sub:"Годовая инфляция потребительских цен",yearSuffix:"",
+  note:"Инфляцию не измеряют ежедневно: официальные данные публикуются ежемесячно, а годовой показатель — основной. Источник: Всемирный банк; для каждой страны показан последний опубликованный год, данные обновляются автоматически при выходе новых."}
+};
+var COUNTRY_NAMES = {
+ US:{fa:"آمریکا",en:"United States",ar:"الولايات المتحدة",ru:"США"},
+ IR:{fa:"ایران",en:"Iran",ar:"إيران",ru:"Иран"},
+ AE:{fa:"امارات",en:"UAE",ar:"الإمارات",ru:"ОАЭ"},
+ TR:{fa:"ترکیه",en:"Türkiye",ar:"تركيا",ru:"Турция"},
+ CN:{fa:"چین",en:"China",ar:"الصين",ru:"Китай"},
+ GB:{fa:"انگلستان",en:"United Kingdom",ar:"المملكة المتحدة",ru:"Великобритания"},
+ RU:{fa:"روسیه",en:"Russia",ar:"روسيا",ru:"Россия"},
+ EU:{fa:"اتحادیه اروپا",en:"European Union",ar:"الاتحاد الأوروبي",ru:"Евросоюз"}
+};
+var COUNTRY_FLAGS = {US:"us",IR:"ir",AE:"ae",TR:"tr",CN:"cn",GB:"gb",RU:"ru",EU:"eu"};
 var NAMES = {
  USD:{fa:"دلار آمریکا",en:"US Dollar",ar:"الدولار الأمريكي",ru:"Доллар США"},
  EUR:{fa:"یورو",en:"Euro",ar:"اليورو",ru:"Евро"},
@@ -493,8 +535,18 @@ var SNAPSHOT = {"asOf":"2026-12-30T06:46:14Z","rates":{"USD":1,"AED":3.6725,"AFN
 var IRAN_SNAPSHOT = {"asOf":"2026-12-30T07:59:33Z","usd":291540,"usdChg":0.29,
   "gold18":25253900,"gold18Chg":0.16,"coin":254750000,"coinChg":0.5,
   "usdt":297997,"usdtChg":1.05};
+/* Annual consumer-price inflation (World Bank FP.CPI.TOTL.ZG), latest
+   published year per country, baked in like the snapshots above and
+   replaced by the live World Bank feed when it succeeds. Inflation is
+   published monthly/annually — there is no daily figure. */
+var INFLATION_SNAPSHOT = [
+  {code:"IR",value:42.17,year:2025},{code:"TR",value:34.88,year:2025},
+  {code:"RU",value:8.72,year:2025},{code:"GB",value:3.88,year:2025},
+  {code:"US",value:2.95,year:2024},{code:"EU",value:2.47,year:2025},
+  {code:"AE",value:1.25,year:2025},{code:"CN",value:0.06,year:2025}];
 var state = { lang:(tgDefaultLang() || "fa"), base:"USD", tab:"prices", theme:"auto", favs:{},
   rates:SNAPSHOT.rates, goldOz:SNAPSHOT.goldOz, crypto:SNAPSHOT.crypto, iran:IRAN_SNAPSHOT,
+  inflation:INFLATION_SNAPSHOT,
   gifts:SNAPSHOT.gifts, fng:SNAPSHOT.fng, global:SNAPSHOT.global,
   err:{}, cryptoQ:"", giftQ:"", convAmt:"100", convFrom:"USD", convTo:"TOMAN",
   updatedAt:new Date(SNAPSHOT.asOf), loading:false, anyOk:true, liveOk:false };
@@ -767,7 +819,23 @@ function loadAll(){
       });
       if (!found) throw new Error("iran");
       state.iran = next; ok();
-    }).catch(function(){ if (!state.iran) state.err.iran = true; })
+    }).catch(function(){ if (!state.iran) state.err.iran = true; }),
+    getJSON("https://api.worldbank.org/v2/country/US;IR;AE;TR;CN;GB;RU;EU/indicator/FP.CPI.TOTL.ZG?format=json&per_page=200&mrv=8")
+    .then(function(d){
+      var rows = (d && d[1]) || [];
+      var best = {};
+      rows.forEach(function(r){
+        if (r.value == null || !r.country) return;
+        var code = r.country.id, year = parseInt(r.date, 10), value = Number(r.value);
+        if (!COUNTRY_NAMES[code] || !isFinite(year) || !isFinite(value)) return;
+        if (!best[code] || year > best[code].year)
+          best[code] = { code:code, value:value, year:year };
+      });
+      var list = Object.keys(best).map(function(c){ return best[c]; })
+        .sort(function(a,b){ return b.value - a.value; });
+      if (list.length < 4) throw new Error("inflation");
+      state.inflation = list; ok();
+    }).catch(function(){ if (!state.inflation) state.err.inflation = true; })
   ];
   Promise.all(jobs).then(function(){
     state.loading = false;
@@ -1054,10 +1122,35 @@ function fgLabel(v){
   var i = v<25?0 : v<45?1 : v<55?2 : v<75?3 : 4;
   return t().fg[i];
 }
+function inflationHtml(){
+  var it = INFL_T[state.lang];
+  var list = (state.inflation || []).slice().sort(function(a,b){ return b.value - a.value; });
+  var h = '<div class="inf-head"><h3>'+esc(it.title)+"</h3><span>"+esc(it.sub)+"</span></div>";
+  if (!list.length)
+    return h + '<div class="card"><div class="empty">'+esc(t().err)+"</div></div>";
+  var max = Math.max.apply(null, list.map(function(c){ return Math.abs(c.value); })) || 1;
+  var pctSign = (state.lang==="fa" || state.lang==="ar") ? "٪" : "%";
+  h += '<div class="card">';
+  list.forEach(function(c){
+    var cls = c.value < 3 ? "low" : (c.value < 10 ? "mid" : "high");
+    var w = Math.max(2, Math.sqrt(Math.abs(c.value) / max) * 100);
+    var year = new Intl.NumberFormat(LOCALES[state.lang], {useGrouping:false}).format(c.year);
+    h += '<div class="inf-row '+cls+'">' +
+      '<div class="badge flag">'+esc(COUNTRY_NAMES[c.code][state.lang].charAt(0))+
+        '<img src="https://flagcdn.com/w80/'+COUNTRY_FLAGS[c.code]+'.png" alt="" loading="lazy" onerror="this.remove()"></div>' +
+      '<div class="inf-main"><div class="inf-name">'+esc(COUNTRY_NAMES[c.code][state.lang])+"</div>" +
+        '<div class="inf-bar"><i style="width:'+w.toFixed(1)+'%"></i></div></div>' +
+      '<div class="inf-val"><div class="inf-pct"><bdi>'+esc(fmt(c.value,2))+pctSign+"</bdi></div>" +
+        '<div class="inf-year">'+esc(year + it.yearSuffix)+"</div></div>" +
+    "</div>";
+  });
+  h += '</div><p class="note">'+esc(it.note)+"</p>";
+  return h;
+}
 function renderMarket(){
   var el = document.getElementById("tab-market");
   var h = secHead(t().market, updatedStr());
-  if (state.loading && !state.fng && !state.global) { el.innerHTML = h + skeleton(4); return; }
+  if (state.loading && !state.fng && !state.global) { el.innerHTML = h + skeleton(4) + inflationHtml(); return; }
   var cards = "";
   if (state.fng) {
     var v = parseInt(state.fng.value, 10);
@@ -1096,8 +1189,8 @@ function renderMarket(){
         ' · '+fmt(coinInBase(c).value)+" "+unitLabel()+"</div></div>";
     });
   }
-  if (!cards) { el.innerHTML = h + errBox(); return; }
-  el.innerHTML = h + '<div class="grid2">' + cards + "</div>";
+  if (!cards) { el.innerHTML = h + errBox() + inflationHtml(); return; }
+  el.innerHTML = h + '<div class="grid2">' + cards + "</div>" + inflationHtml();
 }
 
 /* ---------- Render: converter ---------- */
