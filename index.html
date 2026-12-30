@@ -223,6 +223,7 @@
   .inf-row:last-child::after{display:none}
   .inf-main{flex:1;min-width:0}
   .inf-name{font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:break-word}
+  .inf-src{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.5;overflow-wrap:break-word}
   .inf-bar{height:6px;border-radius:99px;background:var(--fill);margin-top:8px;overflow:hidden}
   .inf-bar i{display:block;height:100%;border-radius:99px}
   .inf-val{text-align:end;flex:0 0 auto;min-width:62px}
@@ -465,14 +466,18 @@ var IRAN_T = {
   note:"Доллар, золото 18 карат, монета Эмами и Тезер — по ценам рынка Ирана; остальные валюты — по мировым справочным курсам, обновляются ежедневно."}
 };
 var INFL_T = {
- fa:{title:"تورم کشورها",sub:"تورم سالانهٔ قیمت مصرف‌کننده",yearSuffix:" میلادی",
-  note:"تورم روزانه اندازه‌گیری نمی‌شود؛ آمار رسمی ماهانه منتشر می‌شود و نرخ سالانه معیار اصلی است. منبع: بانک جهانی — برای هر کشور آخرین سال منتشرشده نمایش داده می‌شود و با انتشار دادهٔ جدید، خودکار به‌روز می‌شود."},
+ fa:{title:"تورم کشورها",sub:"تورم سالانهٔ شاخص قیمت مصرف‌کننده",yearSuffix:" میلادی",
+  iranPeriod:"آذر ۱۴۰۵",iranSource:"منبع: مرکز آمار ایران",
+  note:"منبع بقیهٔ کشورها: بانک جهانی، تورم سالانهٔ شاخص قیمت مصرف‌کننده؛ سال داده کنار هر کشور نوشته شده و با انتشار دادهٔ جدید خودکار به‌روز می‌شود. ایران جداست: منبع آن مرکز آمار ایران است — گزارش شاخص قیمت مصرف‌کنندهٔ آذر ۱۴۰۵ (منتشرشده در ۸ دی ۱۴۰۵): تورم سالانهٔ ۱۲ماهه ۸۳٫۴٪، نقطه‌به‌نقطه ۹۴٫۹٪، ماهانه ۶٫۳٪ و تورم نقطه‌به‌نقطهٔ خوراکی‌ها ۱۱۹٫۲٪. تورم روزانه اندازه‌گیری نمی‌شود؛ آمار رسمی ماهانه منتشر می‌شود."},
  en:{title:"Inflation by country",sub:"Annual consumer-price inflation",yearSuffix:"",
-  note:"Inflation isn't measured daily — official CPI is published monthly and the annual rate is the standard measure. Source: World Bank; each country shows its latest published year and updates automatically when new data is released."},
+  iranPeriod:"Azar 1405 · Dec 2026",iranSource:"Source: Statistical Centre of Iran",
+  note:"Other countries — source: World Bank, annual consumer-price inflation; each row shows its data year and updates automatically when new data is released. Iran is separate: source is the Statistical Centre of Iran — CPI report for Azar 1405 (December 2026, published 8 Dey 1405): 12-month annual inflation 83.4%, point-to-point 94.9%, monthly 6.3%, food point-to-point 119.2%. Inflation isn't measured daily; official CPI is published monthly."},
  ar:{title:"التضخم حسب الدولة",sub:"التضخم السنوي لأسعار المستهلك",yearSuffix:"",
-  note:"لا يُقاس التضخم يومياً؛ تُنشر إحصاءات الأسعار الرسمية شهرياً والمعدل السنوي هو المعيار الأساسي. المصدر: البنك الدولي — تُعرض لكل دولة أحدث سنة منشورة وتُحدَّث تلقائياً عند صدور بيانات جديدة."},
+  iranPeriod:"آذر ١٤٠٥ · ديسمبر ٢٠٢٦",iranSource:"المصدر: مركز الإحصاء الإيراني",
+  note:"بقية الدول — المصدر: البنك الدولي، التضخم السنوي لأسعار المستهلك؛ وسنة البيانات مكتوبة بجانب كل دولة وتُحدَّث تلقائياً عند صدور بيانات جديدة. إيران منفصلة: مصدرها مركز الإحصاء الإيراني — تقرير مؤشر أسعار المستهلك لشهر آذر ١٤٠٥ (ديسمبر ٢٠٢٦، نُشر في ٨ دي ١٤٠٥): التضخم السنوي لاثني عشر شهراً ٨٣٫٤٪، ونقطة إلى نقطة ٩٤٫٩٪، والشهري ٦٫٣٪، وتضخم الغذاء نقطة إلى نقطة ١١٩٫٢٪. لا يُقاس التضخم يومياً؛ تُنشر الإحصاءات الرسمية شهرياً."},
  ru:{title:"Инфляция по странам",sub:"Годовая инфляция потребительских цен",yearSuffix:"",
-  note:"Инфляцию не измеряют ежедневно: официальные данные публикуются ежемесячно, а годовой показатель — основной. Источник: Всемирный банк; для каждой страны показан последний опубликованный год, данные обновляются автоматически при выходе новых."}
+  iranPeriod:"Азар 1405 · дек. 2026",iranSource:"Источник: Статистический центр Ирана",
+  note:"Остальные страны — источник: Всемирный банк, годовая инфляция потребительских цен; год данных указан у каждой страны и обновляется автоматически при выходе новых данных. Иран отдельно: источник — Статистический центр Ирана, отчёт по ИПЦ за азар 1405 (декабрь 2026, опубликован 8 дея 1405): годовая инфляция за 12 месяцев — 83,4%, «точка к точке» — 94,9%, месячная — 6,3%, продовольственная «точка к точке» — 119,2%. Инфляцию не измеряют ежедневно: официальные данные публикуются ежемесячно."}
 };
 var SEG_T = {
  fa:{crypto:"کریپتو",gifts:"گیفت‌ها",overview:"شاخص‌ها",inflation:"تورم"},
@@ -556,12 +561,18 @@ var SNAPSHOT = {"asOf":"2026-12-30T06:46:14Z","rates":{"USD":1,"AED":3.6725,"AFN
 var IRAN_SNAPSHOT = {"asOf":"2026-12-30T07:59:33Z","usd":291540,"usdChg":0.29,
   "gold18":25253900,"gold18Chg":0.16,"coin":254750000,"coinChg":0.5,
   "usdt":297997,"usdtChg":1.05};
-/* Annual consumer-price inflation (World Bank FP.CPI.TOTL.ZG), latest
-   published year per country, baked in like the snapshots above and
-   replaced by the live World Bank feed when it succeeds. Inflation is
-   published monthly/annually — there is no daily figure. */
+/* Annual consumer-price inflation, latest published year per country,
+   baked in like the snapshots above. Other countries: World Bank
+   FP.CPI.TOTL.ZG, replaced by the live World Bank feed when it succeeds.
+   Iran is NOT from the World Bank (its 42.2% for 2025 is outdated): it is
+   the Statistical Centre of Iran CPI report for Azar 1405 (Dec 2026,
+   published 8 Dey 1405) — 12-month annual 83.4%, point-to-point 94.9%,
+   monthly 6.3%, food point-to-point 119.2%. The live World Bank fetch
+   must never overwrite Iran. Inflation is published monthly/annually —
+   there is no daily figure. */
+var IRAN_INFLATION = {code:"IR",value:83.4,year:2026,iran:true};
 var INFLATION_SNAPSHOT = [
-  {code:"IR",value:42.17,year:2025},{code:"TR",value:34.88,year:2025},
+  IRAN_INFLATION,{code:"TR",value:34.88,year:2025},
   {code:"RU",value:8.72,year:2025},{code:"GB",value:3.88,year:2025},
   {code:"US",value:2.95,year:2024},{code:"EU",value:2.47,year:2025},
   {code:"AE",value:1.25,year:2025},{code:"CN",value:0.06,year:2025}];
@@ -841,19 +852,22 @@ function loadAll(){
       if (!found) throw new Error("iran");
       state.iran = next; ok();
     }).catch(function(){ if (!state.iran) state.err.iran = true; }),
-    getJSON("https://api.worldbank.org/v2/country/US;IR;AE;TR;CN;GB;RU;EU/indicator/FP.CPI.TOTL.ZG?format=json&per_page=200&mrv=8")
+    /* Iran excluded: its figure comes from the Statistical Centre of Iran
+       (IRAN_INFLATION), not the outdated World Bank annual value. */
+    getJSON("https://api.worldbank.org/v2/country/US;AE;TR;CN;GB;RU;EU/indicator/FP.CPI.TOTL.ZG?format=json&per_page=200&mrv=8")
     .then(function(d){
       var rows = (d && d[1]) || [];
       var best = {};
       rows.forEach(function(r){
         if (r.value == null || !r.country) return;
         var code = r.country.id, year = parseInt(r.date, 10), value = Number(r.value);
-        if (!COUNTRY_NAMES[code] || !isFinite(year) || !isFinite(value)) return;
+        if (code === "IR" || !COUNTRY_NAMES[code] || !isFinite(year) || !isFinite(value)) return;
         if (!best[code] || year > best[code].year)
           best[code] = { code:code, value:value, year:year };
       });
-      var list = Object.keys(best).map(function(c){ return best[c]; })
-        .sort(function(a,b){ return b.value - a.value; });
+      var list = Object.keys(best).map(function(c){ return best[c]; });
+      list.push(IRAN_INFLATION);
+      list.sort(function(a,b){ return b.value - a.value; });
       if (list.length < 4) throw new Error("inflation");
       state.inflation = list; ok();
     }).catch(function(){ if (!state.inflation) state.err.inflation = true; })
@@ -1145,13 +1159,15 @@ function inflationHtml(){
     var cls = c.value < 3 ? "low" : (c.value < 10 ? "mid" : "high");
     var w = Math.max(2, Math.sqrt(Math.abs(c.value) / max) * 100);
     var year = new Intl.NumberFormat(LOCALES[state.lang], {useGrouping:false}).format(c.year);
+    var period = c.iran ? it.iranPeriod : (year + it.yearSuffix);
     h += '<div class="inf-row '+cls+'">' +
       '<div class="badge flag">'+esc(COUNTRY_NAMES[c.code][state.lang].charAt(0))+
         '<img src="https://flagcdn.com/w80/'+COUNTRY_FLAGS[c.code]+'.png" alt="" loading="lazy" onerror="this.remove()"></div>' +
       '<div class="inf-main"><div class="inf-name">'+esc(COUNTRY_NAMES[c.code][state.lang])+"</div>" +
+        (c.iran ? '<div class="inf-src">'+esc(it.iranSource)+"</div>" : "") +
         '<div class="inf-bar"><i style="width:'+w.toFixed(1)+'%"></i></div></div>' +
-      '<div class="inf-val"><div class="inf-pct"><bdi>'+esc(fmt(c.value,2))+pctSign+"</bdi></div>" +
-        '<div class="inf-year">'+esc(year + it.yearSuffix)+"</div></div>" +
+      '<div class="inf-val"><div class="inf-pct"><bdi>'+esc(fmt(c.value,c.iran?1:2))+pctSign+"</bdi></div>" +
+        '<div class="inf-year">'+esc(period)+"</div></div>" +
     "</div>";
   });
   h += '</div><p class="note">'+esc(it.note)+"</p>";
