@@ -165,6 +165,104 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;opacity:1;border-radius:50%}
   .gift-tile .tile-name,.gift-tile .tile-sub{padding-inline:6px}
   .gift-tile .tile-price{padding-inline:6px}
+  .gift-tile[data-gift-open],.gift-tile[data-nft-open]{cursor:pointer}
+
+  /* Gift / NFT detail + tag lookup */
+  .back-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:var(--card);
+    box-shadow:var(--shadow);border-radius:99px;padding:0 15px;min-height:40px;cursor:pointer;
+    font-weight:700;font-size:14px;color:var(--purple);margin-bottom:14px}
+  .back-btn:active{transform:scale(.96)}
+  .back-btn svg{width:16px;height:16px}
+  html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
+  .detail-card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+    padding:16px;max-width:560px;margin:0 auto}
+  .detail-img{position:relative;border-radius:18px;overflow:hidden;background:var(--fill);
+    aspect-ratio:1/1;max-height:380px;width:100%;display:grid;place-items:center;
+    color:var(--purple);font-weight:800;font-size:34px;direction:ltr;text-align:center}
+  .detail-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .detail-img img.pixel{image-rendering:pixelated}
+  .detail-img .star{position:absolute;z-index:2;top:10px;inset-inline-end:10px;
+    background:rgba(0,0,0,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#fff;opacity:1;border-radius:50%;width:38px;height:38px;min-height:38px}
+  .detail-name{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:16px 4px 2px;
+    line-height:1.35;overflow-wrap:break-word}
+  .detail-sub{font-size:13.5px;color:var(--muted);font-weight:600;margin:0 4px;line-height:1.7}
+  .floor-box{background:var(--purple-soft);border-radius:16px;padding:13px 16px;margin-top:14px}
+  .floor-box .k{font-size:12.5px;color:var(--muted);font-weight:700}
+  .floor-big{font-size:clamp(22px,6.4vw,30px);font-weight:800;letter-spacing:-.025em;
+    line-height:1.3;unicode-bidi:isolate;overflow-wrap:break-word}
+  .floor-big small{font-size:14px;font-weight:700;color:var(--muted)}
+  .floor-native{font-size:14px;font-weight:700;color:var(--purple);unicode-bidi:isolate;margin-top:1px}
+  .tag-form{margin-top:18px}
+  .tag-form label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:0 4px 9px}
+  .tag-row{display:flex;gap:9px}
+  .tag-input{flex:1 1 auto;min-width:0;border:0;background:var(--fill);border-radius:15px;
+    padding:0 16px;font-size:19px;font-weight:800;outline:none;min-height:54px;
+    direction:ltr;text-align:center;letter-spacing:.04em}
+  .tag-input:focus{box-shadow:0 0 0 3px var(--purple-soft)}
+  .tag-input::placeholder{color:var(--muted);font-weight:600;font-size:15px}
+  .tag-btn{flex:0 0 auto;border:0;background:var(--purple);color:#fff;font-weight:800;
+    font-size:15.5px;border-radius:15px;padding:0 22px;min-height:54px;cursor:pointer}
+  .tag-btn:active{transform:scale(.96)}
+  @media (prefers-color-scheme:dark){body:not(.theme-light) .tag-btn{color:#22103F}}
+  body.theme-dark .tag-btn{color:#22103F}
+  .tag-err{color:var(--down);font-size:13.5px;font-weight:700;margin:10px 4px 0;line-height:1.7}
+  .result-card{margin-top:18px;border:1.5px solid var(--line);border-radius:20px;
+    padding:12px;cursor:pointer;background:var(--card)}
+  .result-card:active{transform:scale(.99)}
+  .result-img{position:relative;border-radius:15px;overflow:hidden;background:var(--fill);
+    aspect-ratio:1/1;max-height:340px;display:grid;place-items:center;color:var(--purple);
+    font-weight:800;font-size:28px;direction:ltr;text-align:center;padding:12px}
+  .result-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .result-img img.pixel{image-rendering:pixelated}
+  .result-img .unavail{font-size:14px;font-weight:700;color:var(--muted);line-height:1.8}
+  .result-name{font-size:19px;font-weight:800;margin:13px 4px 1px;line-height:1.4;overflow-wrap:break-word}
+  .result-hint{font-size:13px;color:var(--purple);font-weight:700;margin:2px 4px 4px;line-height:1.7}
+  .sheet{margin-top:14px;border-top:.5px solid var(--line);padding-top:6px;cursor:default}
+  .kv{display:flex;gap:12px;align-items:baseline;padding:10px 4px;border-bottom:.5px solid var(--line)}
+  .kv:last-of-type{border-bottom:0}
+  .kv .k{flex:0 0 34%;font-size:13px;color:var(--muted);font-weight:700;line-height:1.6}
+  .kv .v{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.65;overflow-wrap:break-word}
+  .kv .v bdi{unicode-bidi:isolate}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+    direction:ltr;text-align:start;word-break:break-all;font-weight:600}
+  .trait-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 4px 4px}
+  .trait-chip{background:var(--fill);border-radius:12px;padding:7px 11px;font-size:13px;
+    font-weight:600;line-height:1.5;overflow-wrap:break-word}
+  .trait-chip b{font-weight:800}
+  .trait-chip span{color:var(--muted);font-weight:600}
+  .link-btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    background:var(--purple);color:#fff;font-weight:800;font-size:15.5px;border-radius:15px;
+    min-height:52px;padding:10px 16px;margin-top:14px;text-align:center;line-height:1.5}
+  .link-btn:active{transform:scale(.98)}
+  .link-btn.ghost{background:var(--fill);color:var(--purple)}
+  @media (prefers-color-scheme:dark){body:not(.theme-light) .link-btn:not(.ghost){color:#22103F}}
+  body.theme-dark .link-btn:not(.ghost){color:#22103F}
+  .sheet-note{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.8;margin:12px 4px 2px}
+  .customize-btn{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:99px;
+    padding:0 13px;min-height:34px;cursor:pointer;font-weight:700;font-size:12.5px;color:var(--purple)}
+  .customize-btn:active{transform:scale(.95)}
+  .hero-empty{background:var(--card);border-radius:22px;box-shadow:var(--shadow);
+    padding:20px 18px;text-align:center;color:var(--muted);font-weight:600;font-size:14px;line-height:1.8}
+  .pin-row{display:flex;align-items:center;gap:8px;padding:10px 14px;position:relative;min-height:56px}
+  .pin-row::after{content:"";position:absolute;bottom:0;inset-inline-start:14px;inset-inline-end:0;
+    height:.5px;background:var(--line)}
+  .pin-row:last-child::after{display:none}
+  .pin-row .main{flex:1;min-width:0;font-weight:600;font-size:15.5px;overflow-wrap:break-word}
+  .pin-row .main span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px}
+  .pin-ctl{width:36px;height:36px;min-height:36px;border:0;border-radius:50%;background:var(--fill);
+    color:var(--purple);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0}
+  .pin-ctl svg{width:16px;height:16px}
+  .pin-ctl:active{transform:scale(.92)}
+  .pin-ctl[disabled]{opacity:.35}
+  .pin-ctl.remove{color:var(--down)}
+  .pin-add{display:flex;gap:9px;padding:12px 14px}
+  .pin-add select{flex:1 1 auto;min-width:0;border:0;background:var(--fill);border-radius:13px;
+    padding:0 13px;font-weight:700;font-size:15px;outline:none;min-height:48px;cursor:pointer}
+  .pin-add button{flex:0 0 auto;border:0;background:var(--purple);color:#fff;font-weight:800;
+    border-radius:13px;padding:0 18px;min-height:48px;cursor:pointer}
+  @media (prefers-color-scheme:dark){body:not(.theme-light) .pin-add button{color:#22103F}}
+  body.theme-dark .pin-add button{color:#22103F}
 
   /* Star */
   .star{width:34px;height:34px;min-height:34px;flex:0 0 auto;border:0;background:transparent;
@@ -367,7 +465,7 @@
   .seg{display:flex;gap:2px;background:var(--fill);border-radius:13px;padding:3px;margin:0 0 16px}
   .seg button{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;
     padding:0 4px;min-height:40px;cursor:pointer;color:var(--muted);
-    font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     transition:background .18s ease,color .18s ease,box-shadow .18s ease}
   .seg button.on{background:var(--card);color:var(--ink);
@@ -388,7 +486,7 @@
   nav button:active{transform:scale(.93)}
   nav button svg{width:24px;height:24px}
   nav button span{max-width:100%;white-space:nowrap;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
-  @media (max-width:380px){nav button{font-size:10.5px}.seg button{font-size:12.5px}}
+  @media (max-width:380px){nav button{font-size:10.5px}.seg button{font-size:11.5px;padding-inline:1px}}
   nav button.on{color:var(--purple)}
   button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
   @media (max-width:360px){
@@ -398,7 +496,7 @@
     .badge{width:38px;height:38px}
     .star{width:30px;height:30px;min-height:30px}
     .sec-head h2{font-size:26px}
-    .seg button{font-size:12px;padding-inline:2px}
+    .seg button{font-size:11px;padding-inline:1px}
     .inf-row{gap:9px;padding-inline:13px}
     .inf-row::after{inset-inline-start:58px}
   }
@@ -435,7 +533,10 @@
   <div class="hero" id="hero">
     <div class="hero-top">
       <span class="lbl" id="heroLbl"></span>
-      <span class="live"><i id="liveDot"></i><span id="liveLbl"></span></span>
+      <span style="display:inline-flex;gap:7px;align-items:center">
+        <button type="button" class="customize-btn" id="customizeBtn"></button>
+        <span class="live"><i id="liveDot"></i><span id="liveLbl"></span></span>
+      </span>
     </div>
     <div class="hero-grid" id="heroGrid"></div>
   </div>
@@ -490,7 +591,7 @@ var T = {
   amount:"مبلغ",from:"از",to:"به",rate:"نرخ",
   giftsNote:function(d){return "قیمت کف گیفت‌ها · دادهٔ "+d+" · تبدیل با قیمت گرام"},
   fiatNote:"نرخ ارزها مرجع جهانی و روزانه است و با نرخ صرافی و بازار آزاد فرق دارد.",
-  mcap:"ارزش بازار",settings:"تنظیمات",language:"زبان",baseCurrency:"ارز مبنا",settingsNote:"زبان، ارز مبنا و حالت صفحه در همهٔ بخش‌های مینی‌اپ اعمال می‌شود.",favorites:"علاقه‌مندی‌ها",favEmpty:"هنوز چیزی رو ستاره‌دار نکردی. کنار هر ارز، کوین یا گیفت روی ستاره بزن تا اینجا بیاد.",theme:"حالت صفحه",light:"روشن",dark:"تاریک",auto:"خودکار",addFav:"افزودن به علاقه‌مندی‌ها",removeFav:"حذف از علاقه‌مندی‌ها"},
+  mcap:"ارزش بازار",settings:"تنظیمات",language:"زبان",baseCurrency:"ارز مبنا",settingsNote:"زبان، ارز مبنا و حالت صفحه در همهٔ بخش‌های مینی‌اپ اعمال می‌شود.",favorites:"علاقه‌مندی‌ها",favEmpty:"هنوز چیزی رو ستاره‌دار نکردی. کنار هر ارز، کوین، گیفت یا NFT روی ستاره بزن تا اینجا بیاد.",theme:"حالت صفحه",light:"روشن",dark:"تاریک",auto:"خودکار",addFav:"افزودن به علاقه‌مندی‌ها",removeFav:"حذف از علاقه‌مندی‌ها"},
  en:{tagline:"The price portal in your hands",base:"Base",live:"Live",offline:"Offline",snapshot:"Saved data",overview:"At a glance",
   prices:"Prices",crypto:"Crypto",gifts:"Gifts",market:"Market",converter:"Converter",
   currencies:"Currencies & Gold",perUnit:function(b){return "Price per unit in "+b},
@@ -506,7 +607,7 @@ var T = {
   amount:"Amount",from:"From",to:"To",rate:"Rate",
   giftsNote:function(d){return "Fragment floor prices · data "+d+" · converted at the Gram price"},
   fiatNote:"Currency rates are global reference rates, updated daily; they differ from exchange-office and free-market rates.",
-  mcap:"Market cap",settings:"Settings",language:"Language",baseCurrency:"Base currency",settingsNote:"Language, base currency and theme apply across the whole mini app.",favorites:"Favorites",favEmpty:"Nothing starred yet. Tap the star beside any currency, coin or gift and it will show up here.",theme:"Theme",light:"Light",dark:"Dark",auto:"Auto",addFav:"Add to favorites",removeFav:"Remove from favorites"},
+  mcap:"Market cap",settings:"Settings",language:"Language",baseCurrency:"Base currency",settingsNote:"Language, base currency and theme apply across the whole mini app.",favorites:"Favorites",favEmpty:"Nothing starred yet. Tap the star beside any currency, coin, gift or NFT and it will show up here.",theme:"Theme",light:"Light",dark:"Dark",auto:"Auto",addFav:"Add to favorites",removeFav:"Remove from favorites"},
  ar:{tagline:"بوابة الأسعار بين يديك",base:"العملة الأساسية",live:"مباشر",offline:"غير متصل",snapshot:"بيانات محفوظة",overview:"لمحة سريعة",
   prices:"الأسعار",crypto:"العملات الرقمية",gifts:"الهدايا",market:"السوق",converter:"المحوّل",
   currencies:"العملات والذهب",perUnit:function(b){return "سعر الوحدة بـ "+b},
@@ -522,7 +623,7 @@ var T = {
   amount:"المبلغ",from:"من",to:"إلى",rate:"السعر",
   giftsNote:function(d){return "أسعار أرضية الهدايا · بيانات "+d+" · التحويل بسعر غرام"},
   fiatNote:"أسعار العملات مرجعية عالمية تُحدّث يومياً وتختلف عن أسعار مكاتب الصرافة والسوق الحرة.",
-  mcap:"القيمة السوقية",settings:"الإعدادات",language:"اللغة",baseCurrency:"العملة الأساسية",settingsNote:"تُطبَّق اللغة والعملة الأساسية والمظهر في كل أقسام التطبيق.",favorites:"المفضلة",favEmpty:"لا شيء مميز بنجمة بعد. اضغط النجمة بجانب أي عملة أو هدية وستظهر هنا.",theme:"المظهر",light:"فاتح",dark:"داكن",auto:"تلقائي",addFav:"إضافة إلى المفضلة",removeFav:"إزالة من المفضلة"},
+  mcap:"القيمة السوقية",settings:"الإعدادات",language:"اللغة",baseCurrency:"العملة الأساسية",settingsNote:"تُطبَّق اللغة والعملة الأساسية والمظهر في كل أقسام التطبيق.",favorites:"المفضلة",favEmpty:"لا شيء مميز بنجمة بعد. اضغط النجمة بجانب أي عملة أو هدية أو NFT وستظهر هنا.",theme:"المظهر",light:"فاتح",dark:"داكن",auto:"تلقائي",addFav:"إضافة إلى المفضلة",removeFav:"إزالة من المفضلة"},
  ru:{tagline:"Портал цен в твоих руках",base:"База",live:"Live",offline:"Offline",snapshot:"Сохранённые данные",overview:"Краткий обзор",
   prices:"Цены",crypto:"Крипто",gifts:"Подарки",market:"Рынок",converter:"Конвертер",
   currencies:"Валюты и золото",perUnit:function(b){return "Цена за единицу в "+b},
@@ -538,7 +639,7 @@ var T = {
   amount:"Сумма",from:"Из",to:"В",rate:"Курс",
   giftsNote:function(d){return "Флор-цены Fragment · данные "+d+" · пересчёт по курсу Gram"},
   fiatNote:"Курсы валют — мировые справочные, обновляются ежедневно и отличаются от курсов обменников и свободного рынка.",
-  mcap:"Капитализация",settings:"Настройки",language:"Язык",baseCurrency:"Базовая валюта",settingsNote:"Язык, базовая валюта и тема применяются во всём мини-приложении.",favorites:"Избранное",favEmpty:"Пока ничего не отмечено. Нажми звезду рядом с валютой, монетой или подарком — и он появится здесь.",theme:"Тема",light:"Светлая",dark:"Тёмная",auto:"Авто",addFav:"Добавить в избранное",removeFav:"Убрать из избранного"}
+  mcap:"Капитализация",settings:"Настройки",language:"Язык",baseCurrency:"Базовая валюта",settingsNote:"Язык, базовая валюта и тема применяются во всём мини-приложении.",favorites:"Избранное",favEmpty:"Пока ничего не отмечено. Нажми звезду рядом с валютой, монетой, подарком или NFT — и он появится здесь.",theme:"Тема",light:"Светлая",dark:"Тёмная",auto:"Авто",addFav:"Добавить в избранное",removeFav:"Убрать из избранного"}
 };
 var IRAN_T = {
  fa:{market:"بازار ایران",free:"بازار آزاد ایران",gold18:"طلای ۱۸ عیار (گرم)",coin:"سکه امامی",
@@ -589,10 +690,136 @@ var INFL_SOURCES = {
  EU:"Sources: "+INFL_SOURCE_WB+"; detail: Eurostat — Harmonised Index of Consumer Prices (HICP), monthly."
 };
 var SEG_T = {
- fa:{crypto:"کریپتو",gifts:"گیفت‌ها",overview:"شاخص‌ها",inflation:"تورم"},
- en:{crypto:"Crypto",gifts:"Gifts",overview:"Overview",inflation:"Inflation"},
- ar:{crypto:"كريبتو",gifts:"الهدايا",overview:"المؤشرات",inflation:"التضخم"},
- ru:{crypto:"Крипто",gifts:"Подарки",overview:"Обзор",inflation:"Инфляция"}};
+ fa:{crypto:"کریپتو",gifts:"گیفت‌ها",nfts:"NFT",overview:"شاخص‌ها",inflation:"تورم"},
+ en:{crypto:"Crypto",gifts:"Gifts",nfts:"NFTs",overview:"Overview",inflation:"Inflation"},
+ ar:{crypto:"كريبتو",gifts:"الهدايا",nfts:"NFT",overview:"المؤشرات",inflation:"التضخم"},
+ ru:{crypto:"Крипто",gifts:"Подарки",nfts:"NFT",overview:"Обзор",inflation:"Инфляция"}};
+/* Gift / NFT detail + tag lookup labels, all four languages. */
+var DETAIL_T = {
+ fa:{back:"بازگشت",floorPrice:"قیمت کف",collectionFloor:"قیمت کف کالکشن",
+  tagLabel:"شمارهٔ تگ",tagExample:"مثلاً ۱ یا ۵۰۰",show:"نمایش",
+  tapGift:"برای دیدن مدل و شمارهٔ تگ، روی هر گیفت بزن.",
+  tapNft:"برای دیدن جزئیات و شمارهٔ تگ، روی هر کالکشن بزن.",
+  tapResult:"برای اطلاعات کامل روی عکس بزن.",
+  model:"مدل",backdrop:"پس‌زمینه",symbol:"نماد",traits:"ویژگی‌ها",owner:"مالک",
+  supply:"تعداد کل",rank:"رتبه",contract:"قرارداد",type:"نوع",
+  viewLive:"دیدن زنده در تلگرام",viewFragment:"مشاهده در فرگمنت",
+  viewOpenSea:"مشاهده در OpenSea",nftsFloor:"قیمت کف کالکشن‌های NFT",
+  notFound:"این شماره پیدا نشد. شمارهٔ تگ را بررسی کن.",
+  invalid:"یک شمارهٔ تگ معتبر وارد کن.",
+  loadingInfo:"در حال گرفتن اطلاعات…",
+  traitsUnavailable:"ویژگی‌ها اینجا در دسترس نیست؛ در تلگرام ببین.",
+  infoUnavailable:"این اطلاعات فعلاً در دسترس نیست.",
+  imageUnavailable:"عکس این مورد فعلاً در دسترس نیست.",
+  giftOwnerNote:"مالک گیفت‌های تلگرام عمومی نیست.",
+  nftsNote:"قیمت کف از CoinGecko · تبدیل با قیمت اتریوم"},
+ en:{back:"Back",floorPrice:"Floor price",collectionFloor:"Collection floor",
+  tagLabel:"Tag number",tagExample:"e.g. 1 or 500",show:"Show",
+  tapGift:"Tap any gift to see its floor and look up a tag number.",
+  tapNft:"Tap any collection to see its floor and look up a tag number.",
+  tapResult:"Tap the image for full information.",
+  model:"Model",backdrop:"Backdrop",symbol:"Symbol",traits:"Traits",owner:"Owner",
+  supply:"Total supply",rank:"Rank",contract:"Contract",type:"Type",
+  viewLive:"View live on Telegram",viewFragment:"View on Fragment",
+  viewOpenSea:"View on OpenSea",nftsFloor:"NFT collection floor prices",
+  notFound:"That number was not found. Check the tag number.",
+  invalid:"Enter a valid tag number.",
+  loadingInfo:"Loading information…",
+  traitsUnavailable:"Traits are not available here; view on Telegram.",
+  infoUnavailable:"This information is not available right now.",
+  imageUnavailable:"The image is not available right now.",
+  giftOwnerNote:"Telegram gift owners are not public.",
+  nftsNote:"Floor prices from CoinGecko · converted at the Ethereum price"},
+ ar:{back:"رجوع",floorPrice:"سعر الأرضية",collectionFloor:"سعر أرضية المجموعة",
+  tagLabel:"رقم الوسم",tagExample:"مثال: ١ أو ٥٠٠",show:"عرض",
+  tapGift:"اضغط على أي هدية لرؤية سعرها والبحث برقم الوسم.",
+  tapNft:"اضغط على أي مجموعة لرؤية سعرها والبحث برقم الوسم.",
+  tapResult:"اضغط على الصورة للمعلومات الكاملة.",
+  model:"النموذج",backdrop:"الخلفية",symbol:"الرمز",traits:"السمات",owner:"المالك",
+  supply:"العدد الكلي",rank:"الترتيب",contract:"العقد",type:"النوع",
+  viewLive:"المشاهدة مباشرة في تيليجرام",viewFragment:"العرض في Fragment",
+  viewOpenSea:"العرض في OpenSea",nftsFloor:"أسعار أرضية مجموعات NFT",
+  notFound:"لم يتم العثور على هذا الرقم. تحقق من رقم الوسم.",
+  invalid:"أدخل رقم وسم صحيحاً.",
+  loadingInfo:"جارٍ تحميل المعلومات…",
+  traitsUnavailable:"السمات غير متاحة هنا؛ اعرضها في تيليجرام.",
+  infoUnavailable:"هذه المعلومات غير متاحة الآن.",
+  imageUnavailable:"الصورة غير متاحة الآن.",
+  giftOwnerNote:"مالكو هدايا تيليجرام غير معلنين.",
+  nftsNote:"أسعار الأرضية من CoinGecko · التحويل بسعر إيثيريوم"},
+ ru:{back:"Назад",floorPrice:"Флор-цена",collectionFloor:"Флор коллекции",
+  tagLabel:"Номер тега",tagExample:"например, 1 или 500",show:"Показать",
+  tapGift:"Нажми на подарок, чтобы увидеть флор и найти номер тега.",
+  tapNft:"Нажми на коллекцию, чтобы увидеть флор и найти номер тега.",
+  tapResult:"Нажми на изображение для полной информации.",
+  model:"Модель",backdrop:"Фон",symbol:"Символ",traits:"Черты",owner:"Владелец",
+  supply:"Всего",rank:"Ранг",contract:"Контракт",type:"Тип",
+  viewLive:"Смотреть в Telegram",viewFragment:"Открыть на Fragment",
+  viewOpenSea:"Открыть на OpenSea",nftsFloor:"Флор-цены NFT-коллекций",
+  notFound:"Такой номер не найден. Проверь номер тега.",
+  invalid:"Введи корректный номер тега.",
+  loadingInfo:"Загрузка информации…",
+  traitsUnavailable:"Черты здесь недоступны; открой в Telegram.",
+  infoUnavailable:"Эта информация сейчас недоступна.",
+  imageUnavailable:"Изображение сейчас недоступно.",
+  giftOwnerNote:"Владельцы подарков Telegram не публичны.",
+  nftsNote:"Флор-цены CoinGecko · пересчёт по курсу Ethereum"}};
+function dt(){ return DETAIL_T[state.lang]; }
+var PIN_T = {
+ fa:{title:"کارت‌های صفحهٔ اصلی",customize:"شخصی‌سازی",
+  sub:"هر موردی را که می‌خواهی روی صفحهٔ اصلی بماند انتخاب کن؛ ترتیبشان را هم می‌توانی عوض کنی.",
+  add:"افزودن",remove:"حذف",up:"بالا",down:"پایین",
+  empty:"هنوز کارتی روی صفحهٔ اصلی نیست. از تنظیمات، کارت‌های دلخواهت را اضافه کن.",
+  none:"کارتی انتخاب نشده است."},
+ en:{title:"Home cards",customize:"Customize",
+  sub:"Choose what stays pinned on your home page and reorder it however you like.",
+  add:"Add",remove:"Remove",up:"Move up",down:"Move down",
+  empty:"No cards on your home page yet. Add the ones you want in Settings.",
+  none:"No cards pinned yet."},
+ ar:{title:"بطاقات الصفحة الرئيسية",customize:"تخصيص",
+  sub:"اختر ما يبقى مثبّتاً في صفحتك الرئيسية ورتّبه كما تشاء.",
+  add:"إضافة",remove:"حذف",up:"لأعلى",down:"لأسفل",
+  empty:"لا بطاقات في صفحتك الرئيسية بعد. أضف ما تريد من الإعدادات.",
+  none:"لا بطاقات مثبّتة بعد."},
+ ru:{title:"Карточки главного экрана",customize:"Настроить",
+  sub:"Выбери, что останется закреплённым на главном экране, и меняй порядок.",
+  add:"Добавить",remove:"Убрать",up:"Выше",down:"Ниже",
+  empty:"На главном экране пока нет карточек. Добавь нужные в настройках.",
+  none:"Пока ничего не закреплено."}};
+function pt(){ return PIN_T[state.lang]; }
+var DEFAULT_PINS = ["crypto:bitcoin","gold:gram","crypto:the-open-network"];
+var ETH_WORD = {fa:"اتریوم",ar:"إيثيريوم",ru:"Эфириум"};
+function ethWord(){ return state.lang==="en" ? "ETH" : ETH_WORD[state.lang]; }
+/* The NFT collections the bot supports. Floor snapshot baked in at build
+   time (CoinGecko, 2026-12-30) and refreshed live when the NFT segment
+   opens; the snapshot is only replaced by a successful fetch. */
+var NFT_COLLECTIONS = [
+ {slug:"cryptopunks",name:"CryptoPunks",symbol:"PUNK",contract:"0xb47e3cd837dDF8e4c57F05d70Ab865de6e193BBB",
+  opensea:"cryptopunks",image:"https://coin-images.coingecko.com/nft_contracts/images/270/small_2x/cryptopunks.png?1707287245",
+  floorUsd:45030,floorEth:28.6,chg24:3.87,supply:9994,rank:1},
+ {slug:"bored-ape-yacht-club",name:"Bored Ape Yacht Club",symbol:"BAYC",contract:"0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+  opensea:"boredapeyachtclub",image:"https://coin-images.coingecko.com/nft_contracts/images/20/small_2x/bored-ape-yacht-club.png?1707287177",
+  floorUsd:10356.95,floorEth:6.58,chg24:-0.84,supply:9998,rank:2},
+ {slug:"pudgy-penguins",name:"Pudgy Penguins",symbol:"PPG",contract:"0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+  opensea:"pudgypenguins",image:"https://coin-images.coingecko.com/nft_contracts/images/38/small_2x/pudgy.jpg?1730778323",
+  floorUsd:3619.74,floorEth:2.3,chg24:0.05,supply:8888,rank:7},
+ {slug:"mutant-ape-yacht-club",name:"Mutant Ape Yacht Club",symbol:"MAYC",contract:"0x60E4d786628Fea6478F785A6e7E4Ab1195f573fD",
+  opensea:"mutant-ape-yacht-club",image:"https://coin-images.coingecko.com/nft_contracts/images/104/small_2x/mayc.png?1707287200",
+  floorUsd:1714.61,floorEth:1.089,chg24:4.72,supply:19573,rank:6},
+ {slug:"milady-maker",name:"Milady Maker",symbol:"MIL",contract:"0x5Af0D9827E0c53E4799BB226655A1de152A425a5",
+  opensea:"milady",image:"https://coin-images.coingecko.com/nft_contracts/images/317/small_2x/milady.webp?1719455785",
+  floorUsd:1223.85,floorEth:0.7773,chg24:1.03,supply:9978,rank:15},
+ {slug:"azuki",name:"Azuki",symbol:"AZUKI",contract:"0xED5AF388653567Af2F388E6224dC7C4b3241C544",
+  opensea:"azuki",image:"https://coin-images.coingecko.com/nft_contracts/images/246/small_2x/azuki-ezgif.com-avif-to-webp-converter.webp?1719456493",
+  floorUsd:991.77,floorEth:0.6299,chg24:-0.63,supply:10000,rank:20},
+ {slug:"doodles-official",name:"Doodles",symbol:"DOODLE",contract:"0x8a90CAb2b38dba80c64b7734e58Ee1dB38B8992e",
+  opensea:"doodles-official",image:"https://coin-images.coingecko.com/nft_contracts/images/242/small_2x/3R7s-ZV0_400x400.jpg?1707287234",
+  floorUsd:487.93,floorEth:0.3099,chg24:-3.99,supply:9998,rank:35}];
+function nftCollection(slug){
+  for (var i=0;i<NFT_COLLECTIONS.length;i++)
+    if (NFT_COLLECTIONS[i].slug===slug) return NFT_COLLECTIONS[i];
+  return null;
+}
 var COUNTRY_NAMES = {
  US:{fa:"آمریکا",en:"United States",ar:"الولايات المتحدة",ru:"США"},
  IR:{fa:"ایران",en:"Iran",ar:"إيران",ru:"Иран"},
@@ -734,6 +961,8 @@ var state = { lang:(tgDefaultLang() || "fa"), base:"USD", tab:"prices", marketSe
   inflDetail:INFL_DETAIL_SNAPSHOT,
   gifts:SNAPSHOT.gifts, fng:SNAPSHOT.fng, global:SNAPSHOT.global,
   err:{}, cryptoQ:"", giftQ:"", convAmt:"100", convFrom:"USD", convTo:"TOMAN",
+  giftSel:null, giftTag:"", giftResult:null, nftSel:null, nftTag:"", nftResult:null, nftLiveAt:0,
+  pins:DEFAULT_PINS.slice(), pinPick:"",
   updatedAt:new Date(SNAPSHOT.asOf), loading:false, anyOk:true, liveOk:false };
 var LOCALES = {fa:"fa-IR",en:"en-US",ar:"ar-EG",ru:"ru-RU"};
 var FLAGS = {USD:"us",EUR:"eu",AED:"ae",GBP:"gb",TRY:"tr",CNY:"cn",RUB:"ru",TOMAN:"ir",
@@ -1148,6 +1377,7 @@ function renderChrome(){
   document.getElementById("tagline").innerHTML =
     esc(t().tagline).replace(/قیمت‌ها|أسعار|цен|price/i, function(m){return "<b>"+m+"</b>";});
   document.getElementById("heroLbl").textContent = t().overview;
+  document.getElementById("customizeBtn").textContent = pt().customize;
   document.getElementById("footer").innerHTML =
     ({fa:"ساخته‌شده توسط",ar:"من صنع",ru:"Создал",en:"Created by"})[state.lang] +
     ' <b>Jonas</b> 🌀';
@@ -1171,36 +1401,42 @@ function renderChrome(){
   document.getElementById("hero").style.display =
     (state.tab==="prices" || state.tab==="favorites") ? "" : "none";
 }
+function pinName(key){
+  var parts = key.split(":"), kind = parts[0], id = parts.slice(1).join(":");
+  if (kind==="fiat" && NAMES[id]) return NAMES[id][state.lang];
+  if (kind==="gold") return id==="oz" ? t().goldOz : t().goldGram;
+  if (kind==="crypto") { var c = coin(id); return c ? coinName(c) : id; }
+  if (kind==="gift") return GIFT_NAMES[id] || id;
+  if (kind==="nft") { var n = nftCollection(id); return n ? n.name : id; }
+  return key;
+}
+function pinGroup(key){
+  var kind = key.split(":")[0];
+  if (kind==="fiat" || kind==="gold") return t().currencies;
+  if (kind==="crypto") return t().crypto;
+  if (kind==="gift") return t().gifts;
+  if (kind==="nft") return SEG_T[state.lang].nfts;
+  return "";
+}
+function pinTile(key){
+  var parts = key.split(":"), kind = parts[0], id = parts.slice(1).join(":");
+  if (kind==="fiat" && NAMES[id]) return fiatRow(id);
+  if (kind==="gold") return goldRow(id==="oz" ? "oz" : "gram");
+  if (kind==="crypto") { var c = coin(id); return c ? cryptoRow(c, null) : ""; }
+  if (kind==="gift") { var g = giftByKey(id); return g ? giftRow(g, null) : ""; }
+  if (kind==="nft") { var n = nftCollection(id); return n ? nftTile(n) : ""; }
+  return "";
+}
 function renderHero(){
-  var btc = coin("bitcoin"), gram = coin("the-open-network");
-  function tile(icon, code, name, value, chg, wide, sub, exact){
-    var per = sub || (state.lang==="en" ? "in "+state.base :
-      ({fa:"به ",ar:"بـ ",ru:"в "})[state.lang]+unitLabel());
-    return '<div class="hero-tile'+(wide?" wide":"")+'">' +
-      '<div class="tile-top">'+icon+'<span class="tile-code">'+esc(code)+"</span></div>" +
-      '<div class="tile-name">'+esc(name)+"</div>" +
-      '<div class="tile-sub">'+esc(per)+"</div>" +
-      footHtml(value, chg, exact) +
-      "</div>";
+  var grid = document.getElementById("heroGrid");
+  var pins = (state.pins || []).filter(function(k){ return pinTile(k); });
+  if (!pins.length) {
+    grid.className = "";
+    grid.innerHTML = '<div class="hero-empty">'+esc(pt().empty)+"</div>";
+    return;
   }
-  var btcName = btc ? coinName(btc) : (state.lang==="en" ? "Bitcoin" : COIN_NAMES.bitcoin[state.lang]);
-  var gramName = gram ? coinName(gram) : (state.lang==="en" ? "Gram" : GRAM_WORD[state.lang]);
-  document.getElementById("heroGrid").innerHTML =
-    tile(btc ? coinTile(btc) : '<div class="badge">₿</div>',
-         state.lang==="en" ? "BTC" : "", btcName,
-         btc ? usdToBase(btc.current_price) : null,
-         btc ? btc.price_change_percentage_24h : null, true) +
-    tile('<div class="badge gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 16l1.7-5.5h7.6L17.5 16z"/><path d="M4 19.5h16"/></svg></div>',
-         state.lang==="en" ? (iranMode() ? "18K" : "XAU") : "",
-         iranMode() ? iranT().gold18 : t().goldGram,
-         iranMode() ? state.iran.gold18
-           : (state.goldOz ? usdToBase(state.goldOz/31.1034768) : null),
-         iranMode() ? state.iran.gold18Chg : null, false,
-         iranMode() ? iranT().market : null, iranMode()) +
-    tile(gram ? coinTile(gram) : '<div class="badge">G</div>',
-         state.lang==="en" ? "GRAM" : "", gramName,
-         gram ? usdToBase(gram.current_price) : null,
-         gram ? gram.price_change_percentage_24h : null, false);
+  grid.className = "tile-grid";
+  grid.innerHTML = pins.map(pinTile).join("");
 }
 
 /* ---------- Row builders (shared by lists & favorites) ---------- */
@@ -1255,7 +1491,7 @@ function giftRow(g, rank){
     ? '<img src="https://nft.fragment.com/gift/'+g.key+'-1.webp" alt="" loading="lazy" '+
       'onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'https://api.changes.tg/original/'+g.key+'.png\'}else{this.remove()}">'
     : "";
-  return '<div class="tile gift-tile"><div class="gift-img">'+esc(initials)+img+
+  return '<div class="tile gift-tile" data-gift-open="'+esc(g.key)+'" role="button" tabindex="0" aria-label="'+esc(g.name)+'"><div class="gift-img">'+esc(initials)+img+
     starBtn("gift:"+g.key) + "</div>" +
     '<div class="tile-name">'+esc(g.name)+"</div>" +
     '<div class="tile-sub">'+esc(t().floor)+" · "+fmt(g.floor, g.floor%1?2:0)+" "+
@@ -1266,7 +1502,7 @@ function giftItems(){
   if (!state.gifts || !state.gifts.floors) return [];
   return Object.keys(state.gifts.floors).map(function(key){
     return { key:key, name:GIFT_NAMES[key] || key, floor:state.gifts.floors[key].floor_gram };
-  }).filter(function(g){ return g.floor!=null; })
+  }).filter(function(g){ return g.floor!=null && /^[a-z0-9]+$/.test(g.key); })
     .sort(function(a,b){ return b.floor - a.floor; });
 }
 
@@ -1282,7 +1518,7 @@ function renderFavorites(){
       "<div>"+esc(t().favEmpty)+"</div></div></div>";
     return;
   }
-  var fiatRows = "", cryptoRows = "", giftRows = "";
+  var fiatRows = "", cryptoRows = "", giftRows = "", nftRows = "";
   if (state.goldOz || iranMode()) {
     if (state.favs["gold:gram"]) fiatRows += goldRow("gram");
     if (state.favs["gold:oz"]) fiatRows += goldRow("oz");
@@ -1290,12 +1526,14 @@ function renderFavorites(){
   FIAT.forEach(function(code){ if (state.favs["fiat:"+code]) fiatRows += fiatRow(code); });
   (state.crypto||[]).forEach(function(c){ if (state.favs["crypto:"+c.id]) cryptoRows += cryptoRow(c, null); });
   giftItems().forEach(function(g){ if (state.favs["gift:"+g.key]) giftRows += giftRow(g, null); });
+  NFT_COLLECTIONS.forEach(function(c){ if (state.favs["nft:"+c.slug]) nftRows += nftTile(c); });
   function group(title, rows){
     return rows ? '<div class="set-group"><p class="set-title">'+esc(title)+
       '</p><div class="tile-grid">'+rows+"</div></div>" : "";
   }
-  h += group(t().currencies, fiatRows) + group(t().crypto, cryptoRows) + group(t().gifts, giftRows);
-  if (!fiatRows && !cryptoRows && !giftRows)
+  h += group(t().currencies, fiatRows) + group(t().crypto, cryptoRows) +
+       group(t().gifts, giftRows) + group(SEG_T[state.lang].nfts, nftRows);
+  if (!fiatRows && !cryptoRows && !giftRows && !nftRows)
     h += '<div class="card"><div class="empty">'+esc(t().loading)+"</div></div>";
   el.innerHTML = h;
 }
@@ -1345,7 +1583,8 @@ function renderMarketKeepFocus(id){
 }
 
 function giftsHtml(){
-  var h = '<p class="seg-sub">'+esc(t().giftsFloor)+"</p>";
+  if (state.giftSel) return giftDetailHtml();
+  var h = '<p class="seg-sub">'+esc(t().giftsFloor)+" · "+esc(dt().tapGift)+"</p>";
   h += '<input class="search" id="giftSearch" type="search" placeholder="'+esc(t().searchGifts)+
        '" value="'+esc(state.giftQ)+'">';
   if (state.loading && !state.gifts) return h + skeleton(8);
@@ -1360,6 +1599,433 @@ function giftsHtml(){
   h += "</div>";
   h += '<p class="note">'+esc(t().giftsNote(state.gifts.date||""))+"</p>";
   return h;
+}
+
+
+/* ---------- Gift & NFT detail, tag lookup ---------- */
+function backBtn(attr){
+  return '<button type="button" class="back-btn" '+attr+'>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
+    esc(dt().back) + "</button>";
+}
+function fmtNative(v){
+  if (v==null || !isFinite(v)) return "—";
+  return new Intl.NumberFormat(LOCALES[state.lang],
+    {maximumFractionDigits: Math.abs(v)>=100 ? 2 : 4}).format(v);
+}
+function floorBox(label, usd, nativeVal, nativeWord){
+  var base = usd!=null ? usdToBase(usd) : null;
+  var v = base==null ? "—" : (Math.abs(base)>=1000000 ? fmtCompact(base) : fmt(base));
+  return '<div class="floor-box"><span class="k">'+esc(label)+'</span>' +
+    '<div class="floor-big"><bdi>'+esc(v)+'</bdi> <small>'+esc(unitLabel())+"</small></div>" +
+    (nativeVal!=null ? '<div class="floor-native"><bdi>'+esc(fmtNative(nativeVal))+
+      "</bdi> "+esc(nativeWord)+"</div>" : "") + "</div>";
+}
+function tagForm(id, value){
+  return '<form class="tag-form" id="'+id+'Form"><label for="'+id+'Input">'+
+    esc(dt().tagLabel)+'</label><div class="tag-row">' +
+    '<input class="tag-input" id="'+id+'Input" inputmode="numeric" autocomplete="off" '+
+    'placeholder="'+esc(dt().tagExample)+'" value="'+esc(value)+'">' +
+    '<button type="submit" class="tag-btn">'+esc(dt().show)+"</button></div></form>";
+}
+function parseTag(raw, min){
+  var digits = String(raw||"")
+    .replace(/[۰-۹]/g,function(c){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
+    .replace(/[٠-٩]/g,function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+    .replace(/[#\s,٬]/g,"");
+  if (!/^\d+$/.test(digits)) return null;
+  var n = parseInt(digits, 10);
+  return (isFinite(n) && n>=min && n<=999999999) ? n : null;
+}
+function kv(k, vHtml){
+  return '<div class="kv"><span class="k">'+esc(k)+'</span><span class="v">'+vHtml+"</span></div>";
+}
+function giftByKey(key){
+  var items = giftItems();
+  for (var i=0;i<items.length;i++) if (items[i].key===key) return items[i];
+  return null;
+}
+function giftImgUrl(key, num){
+  return "https://nft.fragment.com/gift/"+encodeURIComponent(key)+"-"+num+".webp";
+}
+function giftDetailHtml(){
+  var g = giftByKey(state.giftSel);
+  if (!g) { state.giftSel = null; return giftsHtml(); }
+  var gUsd = gramUsd();
+  var usd = gUsd!=null ? g.floor * gUsd : null;
+  var initials = g.name.split(" ").map(function(w){return w[0];}).join("").slice(0,2).toUpperCase();
+  var h = backBtn('data-gift-back="1"');
+  h += '<div class="detail-card">' +
+    '<div class="detail-img">'+esc(initials)+
+      '<img src="'+giftImgUrl(g.key,1)+'" alt="'+esc(g.name)+'" '+
+      'onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'https://api.changes.tg/original/'+encodeURIComponent(g.key)+'.png\'}else{this.remove()}">' +
+      starBtn("gift:"+g.key) + "</div>" +
+    '<div class="detail-name">'+esc(g.name)+"</div>" +
+    floorBox(dt().floorPrice, usd, g.floor, state.lang==="en" ? "GRAM" : GRAM_WORD[state.lang]) +
+    tagForm("giftTag", state.giftTag);
+  var r = state.giftResult;
+  if (r && r.key===g.key) {
+    if (r.invalid) h += '<p class="tag-err">'+esc(dt().invalid)+"</p>";
+    else {
+      if (r.imgFailed && r.traitsState==="unavailable")
+        h += '<p class="tag-err">'+esc(dt().notFound)+"</p>";
+      h += '<div class="result-card" data-gift-result="1" role="button" tabindex="0">' +
+        '<div class="result-img">' +
+          (r.imgFailed ? '<span class="unavail">'+esc(dt().imageUnavailable)+"</span>"
+           : esc(initials)+'<img id="giftResultImg" src="'+giftImgUrl(g.key,r.num)+
+             '" alt="'+esc(g.name+" #"+r.num)+'">') +
+        "</div>" +
+        '<div class="result-name">'+esc(g.name)+" #"+fmt(r.num,0)+"</div>" +
+        '<p class="result-hint">'+esc(dt().tapResult)+"</p>";
+      if (r.expanded) {
+        h += '<div class="sheet">';
+        if (r.traitsState==="loading")
+          h += '<p class="sheet-note">'+esc(dt().loadingInfo)+"</p>";
+        else if (r.traits) {
+          if (r.traits.model) h += kv(dt().model, esc(r.traits.model));
+          if (r.traits.backdrop) h += kv(dt().backdrop, esc(r.traits.backdrop));
+          if (r.traits.symbol) h += kv(dt().symbol, esc(r.traits.symbol));
+        } else h += '<p class="sheet-note">'+esc(dt().traitsUnavailable)+"</p>";
+        h += kv(dt().collectionFloor,
+          "<bdi>"+esc(usd!=null ? (Math.abs(usdToBase(usd))>=1000000 ? fmtCompact(usdToBase(usd)) : fmt(usdToBase(usd))) : "—")+
+          "</bdi> "+esc(unitLabel())+" · <bdi>"+esc(fmtNative(g.floor))+"</bdi> "+
+          esc(state.lang==="en" ? "GRAM" : GRAM_WORD[state.lang]));
+        h += '<p class="sheet-note">'+esc(dt().giftOwnerNote)+"</p>";
+        h += '<a class="link-btn" data-tg-link="1" href="https://t.me/nft/'+encodeURIComponent(g.key)+"-"+r.num+
+          '" target="_blank" rel="noopener">'+esc(dt().viewLive)+"</a>";
+        h += "</div>";
+      }
+      h += "</div>";
+    }
+  }
+  h += '<a class="link-btn ghost" href="https://fragment.com/gifts/'+encodeURIComponent(g.key)+
+    '" target="_blank" rel="noopener">'+esc(dt().viewFragment)+"</a>";
+  return h + "</div>";
+}
+/* Traits of one tagged gift live on its t.me/nft page (Model / Backdrop /
+   Symbol in the description). That page sends no CORS headers, so try it
+   directly, then through a public CORS proxy; if both fail the UI says
+   traits are unavailable instead of inventing them. */
+function fetchText(url, ms){
+  var ctl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, ms||10000) : null;
+  return fetch(url, {signal: ctl ? ctl.signal : undefined}).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+}
+function parseGiftTraits(html){
+  var text = String(html||"")
+    .replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&amp;/g,"&")
+    .replace(/<[^>]+>/g,"\n");
+  function grab(label){
+    var m = text.match(new RegExp(label+"\\s*:\\s*([^\\n]+)"));
+    return m ? m[1].trim() : null;
+  }
+  var traits = { model:grab("Model"), backdrop:grab("Backdrop"), symbol:grab("Symbol") };
+  return (traits.model || traits.backdrop || traits.symbol) ? traits : null;
+}
+function loadGiftTraits(key, num){
+  var url = "https://t.me/nft/"+key+"-"+num;
+  function apply(traits){
+    var r = state.giftResult;
+    if (!r || r.key!==key || r.num!==num) return;
+    r.traits = traits;
+    r.traitsState = traits ? "ok" : "unavailable";
+    if (state.tab==="market" && state.marketSeg==="gifts") renderMarket();
+  }
+  fetchText(url, 6000).then(function(html){
+    var traits = parseGiftTraits(html);
+    if (traits) apply(traits); else throw new Error("parse");
+  }).catch(function(){
+    return fetchText("https://api.allorigins.win/raw?url="+encodeURIComponent(url), 14000)
+      .then(function(html){ apply(parseGiftTraits(html)); });
+  }).catch(function(){ apply(null); });
+}
+function submitGiftTag(){
+  var g = giftByKey(state.giftSel);
+  if (!g) return;
+  var num = parseTag(state.giftTag, 1);
+  if (num==null) {
+    state.giftResult = { key:g.key, invalid:true };
+    renderMarket(); return;
+  }
+  state.giftResult = { key:g.key, num:num, expanded:false,
+    traits:null, traitsState:"loading" };
+  renderMarket();
+  loadGiftTraits(g.key, num);
+  scrollToResult();
+}
+function scrollToResult(){
+  setTimeout(function(){
+    var el = document.querySelector(".result-card");
+    if (el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  }, 60);
+}
+
+/* ----- NFTs ----- */
+function nftTile(c){
+  var initials = c.name.split(" ").map(function(w){return w[0];}).join("").slice(0,2).toUpperCase();
+  return '<div class="tile gift-tile" data-nft-open="'+esc(c.slug)+'" role="button" tabindex="0" aria-label="'+esc(c.name)+'">' +
+    '<div class="gift-img">'+esc(initials)+
+      (c.image ? '<img src="'+esc(c.image)+'" alt="" loading="lazy" onerror="this.remove()">' : "") +
+      starBtn("nft:"+c.slug) +
+    "</div>" +
+    '<div class="tile-name">'+esc(c.name)+"</div>" +
+    '<div class="tile-sub">'+esc(dt().floorPrice)+" · "+fmtNative(c.floorEth)+" "+esc(ethWord())+
+      (c.chg24!=null ? ' · <span class="'+pctCls(c.chg24)+'">'+fmtPct(c.chg24)+"</span>" : "")+"</div>" +
+    priceHtml(c.floorUsd!=null ? usdToBase(c.floorUsd) : null) + "</div>";
+}
+function nftsHtml(){
+  if (state.nftSel) return nftDetailHtml();
+  var h = '<p class="seg-sub">'+esc(dt().nftsFloor)+" · "+esc(dt().tapNft)+"</p>";
+  var list = NFT_COLLECTIONS.slice().sort(function(a,b){ return (b.floorUsd||0)-(a.floorUsd||0); });
+  h += '<div class="tile-grid">';
+  list.forEach(function(c){ h += nftTile(c); });
+  h += "</div>";
+  h += '<p class="note">'+esc(dt().nftsNote)+"</p>";
+  return h;
+}
+function nftDetailHtml(){
+  var c = nftCollection(state.nftSel);
+  if (!c) { state.nftSel = null; return nftsHtml(); }
+  var initials = c.name.split(" ").map(function(w){return w[0];}).join("").slice(0,2).toUpperCase();
+  var h = backBtn('data-nft-back="1"');
+  h += '<div class="detail-card">' +
+    '<div class="detail-img">'+esc(initials)+
+      (c.image ? '<img src="'+esc(c.image)+'" alt="'+esc(c.name)+'" onerror="this.remove()">' : "") +
+      starBtn("nft:"+c.slug) +
+    "</div>" +
+    '<div class="detail-name">'+esc(c.name)+"</div>" +
+    '<p class="detail-sub">'+esc(dt().rank)+" #"+fmt(c.rank,0)+" · "+esc(dt().supply)+" "+fmt(c.supply,0)+
+      (c.chg24!=null ? ' · <span class="'+pctCls(c.chg24)+'">'+fmtPct(c.chg24)+"</span>" : "")+"</p>" +
+    floorBox(dt().floorPrice, c.floorUsd, c.floorEth, ethWord()) +
+    tagForm("nftTag", state.nftTag);
+  var r = state.nftResult;
+  if (r && r.slug===c.slug) {
+    if (r.invalid) h += '<p class="tag-err">'+esc(dt().invalid)+"</p>";
+    else if (r.notFound) h += '<p class="tag-err">'+esc(dt().notFound)+"</p>";
+    else {
+      h += '<div class="result-card" data-nft-result="1" role="button" tabindex="0">' +
+        '<div class="result-img">' +
+          (r.image ? '<img id="nftResultImg" class="'+(c.slug==="cryptopunks"?"pixel":"")+
+            '" src="'+esc(r.image)+'" alt="'+esc(r.name||(c.name+" #"+r.num))+'">'
+           : '<span class="unavail">'+esc(r.loading ? dt().loadingInfo : dt().imageUnavailable)+"</span>") +
+        "</div>" +
+        '<div class="result-name">'+esc(r.name || (c.name+" #"+fmt(r.num,0)))+"</div>" +
+        '<p class="result-hint">'+esc(dt().tapResult)+"</p>";
+      if (r.expanded) {
+        h += '<div class="sheet">';
+        if (r.loading) h += '<p class="sheet-note">'+esc(dt().loadingInfo)+"</p>";
+        if (r.owner) h += kv(dt().owner, '<span class="mono">'+esc(r.owner)+"</span>");
+        else if (!r.loading) h += kv(dt().owner, esc(dt().infoUnavailable));
+        if (r.traits && r.traits.length) {
+          h += '<div class="kv"><span class="k">'+esc(dt().traits)+'</span><span class="v"></span></div>';
+          h += '<div class="trait-chips">' + r.traits.map(function(tr){
+            return '<span class="trait-chip"><span>'+esc(tr.type)+":</span> <b>"+esc(tr.value)+"</b>"+
+              (tr.count!=null ? ' <span>· '+fmt(tr.count,0)+" ("+fmt(tr.count/100,1)+
+                (state.lang==="fa"||state.lang==="ar" ? "٪" : "%")+")</span>" : "")+"</span>";
+          }).join("") + "</div>";
+        } else if (!r.loading)
+          h += kv(dt().traits, esc(dt().infoUnavailable));
+        h += kv(dt().collectionFloor,
+          "<bdi>"+esc(c.floorUsd!=null ? (Math.abs(usdToBase(c.floorUsd))>=1000000 ? fmtCompact(usdToBase(c.floorUsd)) : fmt(usdToBase(c.floorUsd))) : "—")+
+          "</bdi> "+esc(unitLabel())+" · <bdi>"+esc(fmtNative(c.floorEth))+"</bdi> "+esc(ethWord()));
+        h += kv(dt().supply, fmt(c.supply,0));
+        h += kv(dt().contract, '<span class="mono">'+esc(c.contract)+"</span>");
+        h += '<a class="link-btn" href="https://opensea.io/assets/ethereum/'+c.contract+"/"+r.num+
+          '" target="_blank" rel="noopener">'+esc(dt().viewOpenSea)+"</a>";
+        h += "</div>";
+      }
+      h += "</div>";
+    }
+  }
+  h += '<a class="link-btn ghost" href="https://opensea.io/collection/'+c.opensea+
+    '" target="_blank" rel="noopener">'+esc(dt().viewOpenSea)+"</a>";
+  return h + "</div>";
+}
+/* Live NFT floors from CoinGecko, fetched when the segment opens (and on
+   manual refresh there); the baked snapshot stays if a fetch fails. */
+function loadNfts(force){
+  if (!force && Date.now() - state.nftLiveAt < 600000) return;
+  state.nftLiveAt = Date.now();
+  var chain = Promise.resolve();
+  NFT_COLLECTIONS.forEach(function(c){
+    chain = chain.then(function(){
+      return getJSON("https://api.coingecko.com/api/v3/nfts/"+c.slug).then(function(d){
+        var floor = d.floor_price || {};
+        if (floor.usd!=null) c.floorUsd = floor.usd;
+        if (floor.native_currency!=null) c.floorEth = floor.native_currency;
+        if (d.floor_price_in_usd_24h_percentage_change!=null)
+          c.chg24 = d.floor_price_in_usd_24h_percentage_change;
+        if (d.total_supply!=null) c.supply = d.total_supply;
+        if (d.market_cap_rank!=null) c.rank = d.market_cap_rank;
+        if (d.image && (d.image.small_2x || d.image.small))
+          c.image = d.image.small_2x || d.image.small;
+        if (state.tab==="market" && state.marketSeg==="nfts") renderMarket();
+      }).catch(function(){});
+    });
+  });
+}
+/* Ethereum reads through a public CORS RPC: ownerOf / tokenURI, plus the
+   CryptoPunks market + on-chain attributes contracts. */
+function ethCall(to, selector, num){
+  var data = selector + num.toString(16).padStart(64, "0");
+  var ctl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : null;
+  return fetch("https://ethereum-rpc.publicnode.com", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    signal: ctl ? ctl.signal : undefined,
+    body: JSON.stringify({jsonrpc:"2.0", id:1, method:"eth_call",
+      params:[{to:to, data:data}, "latest"]})
+  }).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function(d){
+    if (!d || !d.result || d.result==="0x") {
+      var err = new Error("empty"); err.missing = true; throw err;
+    }
+    return d.result;
+  }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+}
+function abiString(hex){
+  var raw = hex.slice(2);
+  var len = parseInt(raw.slice(64, 128), 16);
+  var bytes = [];
+  for (var i=0;i<len;i++) bytes.push(parseInt(raw.substr(128+i*2, 2), 16));
+  try { return decodeURIComponent(bytes.map(function(b){
+    return "%"+("0"+b.toString(16)).slice(-2); }).join("")); }
+  catch(e){ return bytes.map(function(b){ return String.fromCharCode(b); }).join(""); }
+}
+function ipfsUrl(url){
+  if (!url) return null;
+  if (url.indexOf("ipfs://")===0)
+    return "https://gateway.pinata.cloud/ipfs/"+url.slice(7).replace(/^ipfs\//,"");
+  return url;
+}
+function metaTraits(meta){
+  return ((meta && meta.attributes) || []).filter(function(a){
+    return a && a.trait_type!=null && a.value!=null;
+  }).map(function(a){ return { type:String(a.trait_type), value:String(a.value) }; });
+}
+function loadNftToken(c, num){
+  var r = state.nftResult;
+  function done(){
+    r.loading = false;
+    /* Only an on-chain revert proves the token does not exist; a network
+       failure keeps the card with unavailable fields instead. */
+    if (r.missing && !r.owner && !(r.traits && r.traits.length) &&
+        c.slug!=="cryptopunks" && c.slug!=="milady-maker") r.notFound = true;
+    if (state.tab==="market" && state.marketSeg==="nfts") renderMarket();
+  }
+  var jobs = [];
+  /* Owner */
+  var ownerSel = c.slug==="cryptopunks" ? "0x58178168" : "0x6352211e";
+  jobs.push(ethCall(c.contract, ownerSel, num).then(function(hex){
+    var addr = "0x"+hex.slice(-40);
+    if (!/^0x0+$/.test(addr)) r.owner = addr;
+    else if (c.slug!=="cryptopunks") r.missing = true;
+  }).catch(function(e){ if (e && e.missing) r.missing = true; }));
+  if (c.slug==="cryptopunks") {
+    r.image = "https://files.larvalabs.com/cryptopunks/original/punk"+
+      String(num).padStart(4,"0")+".png";
+    r.name = "CryptoPunk #"+num;
+    jobs.push(ethCall("0x16F5A35647D6F03D5d3da7b35409D65ba03aF3B2",
+      "0x76dfe297", num).then(function(hex){
+      var parts = abiString(hex).split(",").map(function(x){ return x.trim(); })
+        .filter(Boolean);
+      if (!parts.length) return;
+      r.traits = [{ type:dt().type, value:parts[0].replace(/\s+\d+$/,"") }]
+        .concat(parts.slice(1).map(function(v){
+          return { type:dt().traits, value:v }; }));
+    }).catch(function(){}));
+    /* Rarity counts from the official punk page, via proxy; optional. */
+    jobs.push(fetchText("https://api.allorigins.win/raw?url="+
+      encodeURIComponent("https://cryptopunks.app/cryptopunks/details/"+num), 14000)
+      .then(function(html){
+        var text = String(html).replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+        (r.traits||[]).forEach(function(tr){
+          var m = text.match(new RegExp(
+            tr.value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+" (\\d+) Punks have this"));
+          if (m) tr.count = parseInt(m[1], 10);
+        });
+      }).catch(function(){}));
+  } else if (c.slug==="milady-maker") {
+    r.image = "https://www.miladymaker.net/milady/"+num+".png";
+    r.name = "Milady "+num;
+    jobs.push(fetchText("https://api.allorigins.win/raw?url="+
+      encodeURIComponent("https://www.miladymaker.net/milady/json/"+num), 14000)
+      .then(function(text){
+        var meta = JSON.parse(text);
+        if (meta.name) r.name = meta.name;
+        var traits = metaTraits(meta);
+        if (traits.length) r.traits = traits;
+      }).catch(function(){}));
+  } else {
+    var metaUrl = c.slug==="mutant-ape-yacht-club"
+      ? Promise.resolve("https://boredapeyachtclub.com/api/mutants/"+num)
+      : ethCall(c.contract, "0xc87b56dd", num).then(function(hex){
+          return ipfsUrl(abiString(hex));
+        }).catch(function(e){
+          if (e && e.missing) r.missing = true;
+          throw e;
+        });
+    jobs.push(metaUrl.then(function(url){
+      if (!url) throw new Error("uri");
+      return getJSON(url);
+    }).then(function(meta){
+      if (meta.name) r.name = meta.name;
+      if (meta.image) r.image = ipfsUrl(meta.image);
+      var traits = metaTraits(meta);
+      if (traits.length) r.traits = traits;
+    }).catch(function(){}));
+  }
+  Promise.all(jobs).then(done, done);
+}
+function submitNftTag(){
+  var c = nftCollection(state.nftSel);
+  if (!c) return;
+  var num = parseTag(state.nftTag, 0);
+  if (num==null || (c.slug==="cryptopunks" && num>9999)) {
+    state.nftResult = { slug:c.slug, invalid:true };
+    renderMarket(); return;
+  }
+  state.nftResult = { slug:c.slug, num:num, expanded:false, loading:true,
+    owner:null, image:null, name:null, traits:null };
+  renderMarket();
+  loadNftToken(c, num);
+  scrollToResult();
+}
+/* Bind detail inputs + result image errors after each market render. */
+function bindDetail(){
+  var gf = document.getElementById("giftTagForm");
+  if (gf) {
+    var gi = document.getElementById("giftTagInput");
+    gi.addEventListener("input", function(){ state.giftTag = gi.value; });
+    gf.addEventListener("submit", function(e){
+      e.preventDefault(); state.giftTag = gi.value; submitGiftTag();
+    });
+  }
+  var nf = document.getElementById("nftTagForm");
+  if (nf) {
+    var ni = document.getElementById("nftTagInput");
+    ni.addEventListener("input", function(){ state.nftTag = ni.value; });
+    nf.addEventListener("submit", function(e){
+      e.preventDefault(); state.nftTag = ni.value; submitNftTag();
+    });
+  }
+  var gimg = document.getElementById("giftResultImg");
+  if (gimg) gimg.addEventListener("error", function(){
+    var r = state.giftResult;
+    if (r && !r.imgFailed) { r.imgFailed = true; renderMarket(); }
+  });
+  var nimg = document.getElementById("nftResultImg");
+  if (nimg) nimg.addEventListener("error", function(){
+    var r = state.nftResult;
+    if (r && r.image) { r.image = null; renderMarket(); }
+  });
 }
 
 /* ---------- Render: market ---------- */
@@ -1569,19 +2235,32 @@ function overviewHtml(){
 }
 function renderMarket(){
   var el = document.getElementById("tab-market");
+  var active = document.activeElement;
+  var activeId = active && el.contains(active) ? active.id : null;
+  var activeSel = null;
+  if (activeId) { try { activeSel = active.selectionStart; } catch(e){} }
   var seg = SEG_T[state.lang];
   var h = secHead(t().market, updatedStr());
   h += '<div class="seg" role="tablist">' +
-    ["crypto","gifts","overview","inflation"].map(function(k){
+    ["crypto","gifts","nfts","overview","inflation"].map(function(k){
       return '<button type="button" role="tab" data-seg="'+k+'" aria-selected="'+(state.marketSeg===k)+
         '" class="'+(state.marketSeg===k?"on":"")+'">'+esc(seg[k])+"</button>";
     }).join("") + "</div>";
   h += state.marketSeg==="gifts" ? giftsHtml()
+     : state.marketSeg==="nfts" ? nftsHtml()
      : state.marketSeg==="overview" ? overviewHtml()
      : state.marketSeg==="inflation" ? inflationHtml()
      : cryptoHtml();
   el.innerHTML = h;
   bindSearch();
+  bindDetail();
+  if (activeId) {
+    var again = document.getElementById(activeId);
+    if (again && document.activeElement!==again) {
+      again.focus();
+      try { again.setSelectionRange(activeSel, activeSel); } catch(e){}
+    }
+  }
 }
 
 /* ---------- Render: converter ---------- */
@@ -1683,12 +2362,66 @@ function renderSettings(){
       '<span class="main"><span class="name">'+esc(NAMES[b][state.lang])+"</span>"+
       (state.lang==="en" ? '<span class="sub">'+b+"</span>" : "")+"</span>"+check+"</button>";
   });
-  h += '</div></div><p class="note">'+esc(t().settingsNote)+"</p>";
+  h += '</div></div>';
+  /* Pinned home cards: reorder / remove current pins, add from any
+     category (currencies, gold, crypto, gifts, NFT collections). */
+  h += '<div class="set-group" id="pinsSection"><p class="set-title">'+esc(pt().title)+
+    '</p><div class="card">';
+  if (!state.pins.length)
+    h += '<div class="pin-row"><span class="main">'+esc(pt().none)+"</span></div>";
+  state.pins.forEach(function(key, i){
+    h += '<div class="pin-row"><span class="main">'+esc(pinName(key))+
+      "<span>"+esc(pinGroup(key))+"</span></span>" +
+      '<button type="button" class="pin-ctl" data-pin-up="'+i+'" aria-label="'+esc(pt().up)+'"'+
+        (i===0 ? " disabled" : "")+'>'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>' +
+      '<button type="button" class="pin-ctl" data-pin-down="'+i+'" aria-label="'+esc(pt().down)+'"'+
+        (i===state.pins.length-1 ? " disabled" : "")+'>'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>' +
+      '<button type="button" class="pin-ctl remove" data-pin-remove="'+i+'" aria-label="'+esc(pt().remove)+'">'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      "</div>";
+  });
+  function pinOptions(label, items){
+    return '<optgroup label="'+esc(label)+'">' + items.map(function(o){
+      return '<option value="'+esc(o.v)+'"'+(o.v===state.pinPick ? " selected" : "")+">"+
+        esc(o.label)+"</option>";
+    }).join("") + "</optgroup>";
+  }
+  h += '<div class="pin-add"><select id="pinPick" aria-label="'+esc(pt().title)+'">' +
+    pinOptions(t().currencies, FIAT.map(function(c){
+      return {v:"fiat:"+c, label:NAMES[c][state.lang]}; })
+      .concat([{v:"gold:gram", label:t().goldGram},{v:"gold:oz", label:t().goldOz}])) +
+    pinOptions(t().crypto, (state.crypto||[]).map(function(c){
+      return {v:"crypto:"+c.id, label:coinName(c)}; })) +
+    pinOptions(t().gifts, giftItems().map(function(g){
+      return {v:"gift:"+g.key, label:g.name}; })) +
+    pinOptions(SEG_T[state.lang].nfts, NFT_COLLECTIONS.map(function(c){
+      return {v:"nft:"+c.slug, label:c.name}; })) +
+    '</select><button type="button" id="pinAdd">'+esc(pt().add)+"</button></div>";
+  h += '</div><p class="note">'+esc(pt().sub)+"</p></div>";
+  h += '<p class="note">'+esc(t().settingsNote)+"</p>";
   el.innerHTML = h;
+  var pick = document.getElementById("pinPick");
+  if (pick) {
+    if (!state.pinPick) state.pinPick = pick.value;
+    pick.addEventListener("change", function(){ state.pinPick = pick.value; });
+  }
+  var addBtn = document.getElementById("pinAdd");
+  if (addBtn) addBtn.addEventListener("click", function(){
+    var key = pick ? pick.value : state.pinPick;
+    if (key && state.pins.indexOf(key)===-1 && state.pins.length<12) {
+      state.pins.push(key);
+      saveSettings(); renderAll();
+      var sec = document.getElementById("pinsSection");
+      if (sec) sec.scrollIntoView({block:"start"});
+    }
+  });
 }
 function settingsJSON(){
   return JSON.stringify({lang:state.lang, base:state.base, theme:state.theme,
-    favs:Object.keys(state.favs).filter(function(k){ return state.favs[k]; })});
+    favs:Object.keys(state.favs).filter(function(k){ return state.favs[k]; }),
+    pins:state.pins});
 }
 function applySettings(v){
   if (!v) return;
@@ -1699,27 +2432,42 @@ function applySettings(v){
     state.favs = {};
     v.favs.forEach(function(k){ if (typeof k === "string") state.favs[k] = true; });
   }
+  if (Array.isArray(v.pins))
+    state.pins = v.pins.filter(function(k){
+      return typeof k === "string" && /^(fiat|gold|crypto|gift|nft):[A-Za-z0-9-]+$/.test(k);
+    }).slice(0, 12);
 }
 function saveSettings(){
   var json = settingsJSON();
   try { localStorage.setItem("portal_settings", json); } catch(e){}
   try {
     if (tg && tg.CloudStorage && tg.CloudStorage.setItem)
-      tg.CloudStorage.setItem("portal_settings", json, function(){});
+      tg.CloudStorage.setItem("portal_settings", json, function(err){
+        if (err) setTimeout(function(){
+          try { tg.CloudStorage.setItem("portal_settings", json, function(){}); }
+          catch(e){}
+        }, 1200);
+      });
   } catch(e){}
 }
-function loadSettings(done){
+var hadLocalSettings = false;
+function loadLocalSettings(){
   try {
     var local = localStorage.getItem("portal_settings");
-    if (local) applySettings(JSON.parse(local));
+    if (local) { applySettings(JSON.parse(local)); hadLocalSettings = true; }
   } catch(e){}
   applyTheme();
+}
+function loadCloudSettings(done){
   try {
     if (tg && tg.CloudStorage && tg.CloudStorage.getItem) {
       tg.CloudStorage.getItem("portal_settings", function(err, val){
         if (!err && val) {
           try { applySettings(JSON.parse(val)); } catch(e){}
+          try { localStorage.setItem("portal_settings", settingsJSON()); } catch(e){}
           applyTheme();
+        } else if (!err && hadLocalSettings) {
+          saveSettings(); /* first run on this account: push local up */
         }
         done();
       });
@@ -1735,7 +2483,29 @@ function renderAll(){
 }
 
 /* ---------- Events ---------- */
+document.getElementById("customizeBtn").addEventListener("click", function(){
+  state.tab = "settings"; renderAll();
+  var sec = document.getElementById("pinsSection");
+  if (sec) sec.scrollIntoView({behavior:"smooth", block:"start"});
+});
 document.getElementById("tab-settings").addEventListener("click", function(e){
+  var pinUp = e.target.closest("[data-pin-up]");
+  var pinDown = e.target.closest("[data-pin-down]");
+  var pinRemove = e.target.closest("[data-pin-remove]");
+  if (pinUp || pinDown || pinRemove) {
+    var i = parseInt((pinUp||pinDown||pinRemove).getAttribute(
+      pinUp ? "data-pin-up" : pinDown ? "data-pin-down" : "data-pin-remove"), 10);
+    if (pinRemove) state.pins.splice(i, 1);
+    else {
+      var j = pinUp ? i-1 : i+1;
+      if (j<0 || j>=state.pins.length) return;
+      var tmp = state.pins[i]; state.pins[i] = state.pins[j]; state.pins[j] = tmp;
+    }
+    saveSettings(); renderAll();
+    var sec2 = document.getElementById("pinsSection");
+    if (sec2) sec2.scrollIntoView({block:"start"});
+    return;
+  }
   var lb = e.target.closest("[data-set-lang]");
   var bb = e.target.closest("[data-set-base]");
   var tb = e.target.closest("[data-set-theme]");
@@ -1760,6 +2530,7 @@ document.getElementById("tab-market").addEventListener("click", function(e){
   var b = e.target.closest("button[data-seg]"); if (!b) return;
   if (state.marketSeg === b.getAttribute("data-seg")) return;
   state.marketSeg = b.getAttribute("data-seg");
+  if (state.marketSeg==="nfts") loadNfts(false);
   renderMarket();
   window.scrollTo({top:0, behavior:"smooth"});
 });
@@ -1768,13 +2539,22 @@ document.getElementById("nav").addEventListener("click", function(e){
   state.tab = b.getAttribute("data-tab"); renderChrome();
   window.scrollTo({top:0, behavior:"smooth"});
 });
-document.getElementById("refreshBtn").addEventListener("click", loadAll);
+document.getElementById("refreshBtn").addEventListener("click", function(){
+  loadAll();
+  if (state.marketSeg==="nfts") loadNfts(true);
+});
 document.getElementById("themeBtn").addEventListener("click", function(){
   state.theme = isDark() ? "light" : "dark";
   saveSettings(); renderAll();
 });
 document.addEventListener("click", function(e){
   if (e.target.closest("[data-retry]")) loadAll();
+  var tgLink = e.target.closest("[data-tg-link]");
+  if (tgLink && inTelegram && tg.openTelegramLink) {
+    e.preventDefault();
+    try { tg.openTelegramLink(tgLink.href); } catch(err){}
+    return;
+  }
   var star = e.target.closest("[data-fav]");
   if (star) {
     var key = star.getAttribute("data-fav");
@@ -1783,15 +2563,65 @@ document.addEventListener("click", function(e){
     saveSettings();
     try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light"); } catch(err){}
     renderAll();
+    return;
   }
+  if (e.target.closest("a")) return;
+  function haptic(){
+    try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light"); } catch(err){}
+  }
+  var giftOpen = e.target.closest("[data-gift-open]");
+  if (giftOpen) {
+    state.tab = "market"; state.marketSeg = "gifts";
+    state.giftSel = giftOpen.getAttribute("data-gift-open");
+    state.giftTag = ""; state.giftResult = null;
+    haptic(); renderAll();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  var nftOpen = e.target.closest("[data-nft-open]");
+  if (nftOpen) {
+    state.tab = "market"; state.marketSeg = "nfts";
+    state.nftSel = nftOpen.getAttribute("data-nft-open");
+    state.nftTag = ""; state.nftResult = null;
+    haptic(); renderAll();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if (e.target.closest("[data-gift-back]")) {
+    state.giftSel = null; state.giftResult = null; renderMarket();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if (e.target.closest("[data-nft-back]")) {
+    state.nftSel = null; state.nftResult = null; renderMarket();
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  if (e.target.closest("[data-gift-result]") && state.giftResult) {
+    state.giftResult.expanded = !state.giftResult.expanded;
+    haptic(); renderMarket();
+    return;
+  }
+  if (e.target.closest("[data-nft-result]") && state.nftResult) {
+    state.nftResult.expanded = !state.nftResult.expanded;
+    haptic(); renderMarket();
+    return;
+  }
+});
+document.addEventListener("keydown", function(e){
+  if (e.key!=="Enter" && e.key!==" ") return;
+  var el = e.target.closest && e.target.closest(
+    "[data-gift-open],[data-nft-open],[data-gift-result],[data-nft-result]");
+  if (el && e.target===el) { e.preventDefault(); el.click(); }
 });
 if (window.matchMedia) {
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
   if (mq.addEventListener) mq.addEventListener("change", function(){ applyTheme(); });
 }
 
+loadLocalSettings();
 renderAll();
-loadSettings(function(){ renderAll(); });
+loadCloudSettings(function(){ renderAll(); });
 loadAll();
 setInterval(function(){ if (!state.loading && !document.hidden) loadAll(); }, 120000);
 document.addEventListener("visibilitychange", function(){
