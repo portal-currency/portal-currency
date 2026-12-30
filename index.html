@@ -296,26 +296,50 @@
     margin-top:3px;unicode-bidi:isolate;white-space:nowrap}
   .inf-stat .v.neg{color:var(--up)}
 
-  /* Converter */
-  .conv{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:18px}
-  .conv label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
-  .conv .amt{width:100%;border:0;background:var(--fill);border-radius:14px;
-    padding:0 16px;font-size:24px;font-weight:800;outline:none;min-height:58px;
+  /* Converter — two stacked cards with the swap button between them.
+     Each currency selector gets the full card width so long names in any
+     of the four languages never clip or collide with the swap button. */
+  .conv{max-width:560px;margin:0 auto}
+  .conv-card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+    padding:20px 20px 36px}
+  .conv-card.to{padding:36px 20px 20px}
+  .conv label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:0 2px 10px}
+  .conv .amt{width:100%;border:0;background:var(--fill);border-radius:16px;
+    padding:0 16px;font-size:clamp(28px,8vw,36px);font-weight:800;outline:none;min-height:64px;
     direction:ltr;text-align:start;letter-spacing:-.02em}
   html[dir="rtl"] .conv .amt{text-align:right}
   .conv .amt:focus{box-shadow:0 0 0 3px var(--purple-soft)}
-  .conv-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;margin-top:16px}
-  .conv select{width:100%;min-width:0;border:0;background:var(--fill);border-radius:14px;
-    padding:0 10px;font-weight:700;font-size:13.5px;outline:none;min-height:52px;cursor:pointer;
-    text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-  .swap{width:46px;height:52px;min-height:52px;border-radius:50%;border:0;background:var(--purple);
-    color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s ease}
+  .conv-result{min-height:64px;background:var(--purple-soft);border-radius:16px;
+    padding:10px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .conv-result .r{font-size:clamp(28px,8vw,36px);font-weight:800;letter-spacing:-.025em;
+    line-height:1.3;color:var(--ink);white-space:nowrap;unicode-bidi:isolate}
+  .conv-result .r.long{font-size:clamp(23px,6.6vw,30px)}
+  .conv-result .r.xlong{font-size:clamp(18px,5.2vw,24px)}
+  .conv-result .r.xxlong{font-size:clamp(15px,4.4vw,20px)}
+  .conv-result .r-unit{font-size:15px;font-weight:700;color:var(--muted);
+    line-height:1.5;overflow-wrap:break-word}
+  .sel-wrap{position:relative;margin-top:12px}
+  .sel-wrap>svg{position:absolute;top:50%;inset-inline-end:16px;transform:translateY(-50%);
+    width:18px;height:18px;color:var(--purple);pointer-events:none}
+  .conv select{width:100%;min-width:0;border:0;background:var(--fill);border-radius:16px;
+    -webkit-appearance:none;appearance:none;
+    padding:0 16px;padding-inline-end:46px;font-weight:700;font-size:16px;outline:none;
+    min-height:56px;cursor:pointer;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+  .conv select:focus{box-shadow:0 0 0 3px var(--purple-soft)}
+  .swap-wrap{display:flex;justify-content:center;margin:-22px 0;position:relative;z-index:2}
+  .swap{width:52px;height:52px;min-height:52px;border-radius:50%;background:var(--purple);
+    border:5px solid var(--bg);color:#fff;display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 6px 18px rgba(124,58,237,.35);transition:transform .2s ease}
   .swap:active{transform:rotate(180deg) scale(.94)}
   .swap svg{width:20px;height:20px}
-  .conv-result{margin-top:18px;background:var(--purple-soft);border-radius:18px;padding:20px;text-align:center}
-  .conv-result .r{font-size:clamp(24px,6.5vw,34px);font-weight:800;letter-spacing:-.025em;
-    color:var(--ink);word-break:break-word;unicode-bidi:isolate}
-  .conv-result .rate{font-size:13px;color:var(--muted);font-weight:600;margin-top:7px;unicode-bidi:isolate}
+  .conv-rate{margin:16px 6px 0;text-align:center;font-size:13.5px;color:var(--muted);
+    font-weight:600;line-height:1.9;overflow-wrap:break-word}
+  .conv-rate bdi{unicode-bidi:isolate;white-space:nowrap}
+  .conv-rate .mkt{color:var(--purple);font-weight:700;white-space:nowrap}
+  @media (max-width:360px){
+    .conv-card{padding:16px 16px 34px}
+    .conv-card.to{padding:34px 16px 16px}
+  }
 
   footer{text-align:center;color:var(--muted);font-size:13px;font-weight:600;padding:30px 0 8px}
   footer b{color:var(--purple)}
@@ -1578,10 +1602,10 @@ function renderConverter(){
   if (state.loading && !state.rates) { el.innerHTML = h + skeleton(3); return; }
   if (state.err.rates && !state.rates) { el.innerHTML = h + errBox(); return; }
   var opts = convOptions();
-  function selHtml(id, val){
-    return '<select id="'+id+'">' + opts.map(function(o){
+  function selHtml(id, val, aria){
+    return '<div class="sel-wrap"><select id="'+id+'" aria-label="'+esc(aria)+'">' + opts.map(function(o){
       return '<option value="'+o.v+'"'+(o.v===val?" selected":"")+">"+esc(o.label)+"</option>";
-    }).join("") + "</select>";
+    }).join("") + '</select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div>';
   }
   var amt = parseFloat(String(state.convAmt).replace(/,/g,"."));
   var rate = convRate(state.convFrom, state.convTo);
@@ -1602,19 +1626,25 @@ function renderConverter(){
     if (c==="USDT") return state.lang==="en" ? "USDT" : COIN_NAMES.tether[state.lang];
     return shortName(c);
   }
+  var resultStr = result!=null ? fmt(result) : "—";
+  var resultCls = resultStr.length>20 ? "r xxlong" : resultStr.length>16 ? "r xlong" :
+    resultStr.length>12 ? "r long" : "r";
   h += '<div class="conv">' +
-    "<label>"+esc(t().amount)+'</label>' +
-    '<input class="amt" id="convAmt" inputmode="decimal" value="'+esc(state.convAmt)+'">' +
-    '<div class="conv-row">' +
-      "<div><label>"+esc(t().from)+"</label>"+selHtml("convFrom", state.convFrom)+"</div>" +
-      '<button class="swap" id="convSwap" aria-label="Swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 17l-3.5-3.5M7 17l3.5-3.5M17 20V7M17 7l-3.5 3.5M17 7l3.5 3.5"/></svg></button>' +
-      "<div><label>"+esc(t().to)+"</label>"+selHtml("convTo", state.convTo)+"</div>" +
+    '<div class="conv-card">' +
+      '<label for="convAmt">'+esc(t().amount)+" · "+esc(t().from)+"</label>" +
+      '<input class="amt" id="convAmt" inputmode="decimal" autocomplete="off" value="'+esc(state.convAmt)+'">' +
+      selHtml("convFrom", state.convFrom, t().from) +
     "</div>" +
-    '<div class="conv-result"><div class="r">'+
-      (result!=null ? fmt(result)+" "+esc(codeLabel(state.convTo)) : "—")+"</div>" +
-      '<div class="rate">'+esc(t().rate)+": "+fmt(1,0)+" "+esc(codeLabel(state.convFrom))+" = "+
-      (rate!=null ? fmt(rate) : "—")+" "+esc(codeLabel(state.convTo))+
-      (iranPair ? " · "+esc(iranT().market) : "")+"</div></div>" +
+    '<div class="swap-wrap"><button class="swap" id="convSwap" aria-label="Swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 17l-3.5-3.5M7 17l3.5-3.5M17 20V7M17 7l-3.5 3.5M17 7l3.5 3.5"/></svg></button></div>' +
+    '<div class="conv-card to">' +
+      "<label>"+esc(t().to)+"</label>" +
+      '<div class="conv-result"><bdi class="'+resultCls+'">'+esc(resultStr)+"</bdi>"+
+        (result!=null ? '<span class="r-unit">'+esc(codeLabel(state.convTo))+"</span>" : "")+"</div>" +
+      selHtml("convTo", state.convTo, t().to) +
+    "</div>" +
+    '<p class="conv-rate">'+esc(t().rate)+": <bdi>"+fmt(1,0)+" "+esc(codeLabel(state.convFrom))+"</bdi> = <bdi>"+
+      (rate!=null ? fmt(rate) : "—")+" "+esc(codeLabel(state.convTo))+"</bdi>"+
+      (iranPair ? ' · <span class="mkt">'+esc(iranT().market)+"</span>" : "")+"</p>" +
   "</div>";
   el.innerHTML = h;
   var amtEl = document.getElementById("convAmt");
