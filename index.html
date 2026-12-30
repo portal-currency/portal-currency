@@ -417,6 +417,16 @@ var T = {
   fiatNote:"Курсы валют — мировые справочные, обновляются ежедневно и отличаются от курсов обменников и свободного рынка.",
   mcap:"Капитализация",settings:"Настройки",language:"Язык",baseCurrency:"Базовая валюта",settingsNote:"Язык, базовая валюта и тема применяются во всём мини-приложении.",favorites:"Избранное",favEmpty:"Пока ничего не отмечено. Нажми звезду рядом с валютой, монетой или подарком — и он появится здесь.",theme:"Тема",light:"Светлая",dark:"Тёмная",auto:"Авто",addFav:"Добавить в избранное",removeFav:"Убрать из избранного"}
 };
+var IRAN_T = {
+ fa:{market:"بازار ایران",free:"بازار آزاد ایران",gold18:"طلای ۱۸ عیار (گرم)",coin:"سکه امامی",
+  note:"دلار، طلای ۱۸ عیار، سکهٔ امامی و تتر با قیمت بازار ایران نمایش داده می‌شوند؛ بقیهٔ ارزها نرخ مرجع جهانی‌اند و روزانه به‌روز می‌شوند."},
+ en:{market:"Iran market",free:"Iran free market",gold18:"Gold 18K (gram)",coin:"Emami coin",
+  note:"Dollar, 18K gold, the Emami coin and Tether use Iran market prices; other currencies use global daily reference rates."},
+ ar:{market:"سوق إيران",free:"السوق الحرة في إيران",gold18:"ذهب عيار ١٨ (غرام)",coin:"سكة الإمامي",
+  note:"الدولار والذهب عيار ١٨ وسكة الإمامي والتيثر بأسعار سوق إيران؛ وبقية العملات بأسعار مرجعية عالمية يومية."},
+ ru:{market:"Рынок Ирана",free:"Свободный рынок Ирана",gold18:"Золото 18 карат (грамм)",coin:"Монета Эмами",
+  note:"Доллар, золото 18 карат, монета Эмами и Тезер — по ценам рынка Ирана; остальные валюты — по мировым справочным курсам, обновляются ежедневно."}
+};
 var NAMES = {
  USD:{fa:"دلار آمریکا",en:"US Dollar",ar:"الدولار الأمريكي",ru:"Доллар США"},
  EUR:{fa:"یورو",en:"Euro",ar:"اليورو",ru:"Евро"},
@@ -476,8 +486,15 @@ var FIAT = ["USD","EUR","AED","GBP","TRY","CNY","RUB","TOMAN","SAR","QAR","KWD",
    app always opens on this snapshot and only replaces it when a live fetch
    actually succeeds. */
 var SNAPSHOT = {"asOf":"2026-12-30T06:46:14Z","rates":{"USD":1,"AED":3.6725,"AFN":66.870666,"ALL":83.734312,"AMD":357.070205,"ANG":1.79,"AOA":929.930738,"ARS":1629.9718,"AUD":1.537701,"AWG":1.79,"AZN":1.700824,"BAM":1.836297,"BBD":2,"BDT":125.265392,"BGN":1.836297,"BHD":0.376,"BIF":3016.524685,"BMD":1,"BND":1.300448,"BOB":11.680718,"BRL":5.679702,"BSD":1,"BTN":93.630777,"BWP":14.688057,"BYN":3.00619,"BZD":2,"CAD":1.43864,"CDF":2308.400329,"CHF":0.86703,"CLF":0.025738,"CLP":1017.320872,"CNH":6.672083,"CNY":6.682196,"COP":3417.823909,"CRC":443.594571,"CUP":24,"CVE":103.525988,"CZK":23.037588,"DJF":177.721,"DKK":7.010234,"DOP":60.947691,"DZD":140.231465,"EGP":53.819963,"ERN":15,"ETB":161.582287,"EUR":0.938888,"FJD":2.323145,"FKP":0.783691,"FOK":7.010231,"GBP":0.783694,"GEL":2.587313,"GGP":0.783691,"GHS":12.062172,"GIP":0.783691,"GMD":74.807821,"GNF":8923.534755,"GTQ":7.667288,"GYD":209.872984,"HKD":7.838552,"HNL":26.861628,"HRK":7.074018,"HTG":131.193722,"HUF":342.976625,"IDR":18470.511902,"ILS":3.317536,"IMP":0.783691,"INR":93.630979,"IQD":1513.205594,"IRR":2050036.858835,"ISK":127.133388,"JEP":0.783691,"JMD":158.253099,"JOD":0.709,"JPY":162.679489,"KES":130.090166,"KGS":87.460729,"KHR":4081.471183,"KID":1.537698,"KMF":461.9004,"KRW":1331.341749,"KWD":0.312332,"KYD":0.833333,"KZT":452.86823,"LAK":22508.771763,"LBP":89500,"LKR":333.893378,"LRD":161.143974,"LSL":17.88436,"LYD":6.517046,"MAD":10.277221,"MDL":18.713703,"MGA":4629.674184,"MKD":57.613808,"MMK":2099.388363,"MNT":3607.182068,"MOP":8.073788,"MRU":41.046464,"MUR":47.507259,"MVR":15.447278,"MWK":1743.1265,"MXN":19.899273,"MYR":4.159127,"MZN":63.705372,"NAD":17.88436,"NGN":1393.185855,"NIO":36.830101,"NOK":9.992421,"NPR":149.809243,"NZD":1.863566,"OMR":0.384497,"PAB":1,"PEN":3.501881,"PGK":4.532803,"PHP":64.329263,"PKR":276.48071,"PLN":4.166723,"PYG":6186.307607,"QAR":3.64,"RON":5.017116,"RSD":110.143103,"RUB":82.057851,"RWF":1483.690173,"SAR":3.75,"SBD":8.119131,"SCR":14.762023,"SDG":449.383819,"SEK":10.54959,"SGD":1.300448,"SHP":0.783691,"SLE":23.458501,"SLL":23458.500526,"SOS":571.272301,"SRD":37.350813,"SSP":6226.436946,"STN":23.002646,"SYP":121.523647,"SZL":17.88436,"THB":33.98541,"TJS":9.256207,"TMT":3.499986,"TND":3.128227,"TOP":2.427971,"TRY":51.726013,"TTD":6.785818,"TVD":1.537698,"TWD":33.052409,"TZS":2800.655492,"UAH":45.091215,"UGX":4331.375584,"UYU":41.364158,"UZS":12193.187598,"VES":950.6469,"VND":25954.158186,"VUV":122.994841,"WST":2.822128,"XAF":615.8672,"XCD":2.7,"XCG":1.79,"XDR":0.753557,"XOF":615.8672,"XPF":112.038845,"YER":236.666433,"ZAR":17.88155,"ZMW":22.781452,"ZWG":2,"ZWL":2},"goldOz":3566.97998,"crypto":[{"id":"bitcoin","symbol":"btc","name":"Bitcoin","image":"https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400","current_price":48557,"market_cap":977183528769,"market_cap_rank":1,"price_change_percentage_24h":-0.77048},{"id":"ethereum","symbol":"eth","name":"Ethereum","image":"https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628","current_price":1570.49,"market_cap":192148957998,"market_cap_rank":2,"price_change_percentage_24h":-0.08855},{"id":"tether","symbol":"usdt","name":"Tether","image":"https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661","current_price":0.999294,"market_cap":169246762497,"market_cap_rank":3,"price_change_percentage_24h":0.00973},{"id":"usd-coin","symbol":"usdc","name":"USDC","image":"https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602","current_price":0.999726,"market_cap":69094033803,"market_cap_rank":4,"price_change_percentage_24h":0.00011},{"id":"binancecoin","symbol":"bnb","name":"BNB","image":"https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970","current_price":458.26,"market_cap":60264833473,"market_cap_rank":5,"price_change_percentage_24h":-0.89884},{"id":"ripple","symbol":"xrp","name":"XRP","image":"https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442","current_price":0.7534,"market_cap":48026699819,"market_cap_rank":6,"price_change_percentage_24h":-1.76564},{"id":"solana","symbol":"sol","name":"Solana","image":"https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756","current_price":59.98,"market_cap":35795665680,"market_cap_rank":7,"price_change_percentage_24h":-0.18243},{"id":"figure-heloc","symbol":"figr_heloc","name":"Figure Heloc","image":"https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954","current_price":1.035,"market_cap":29937870938,"market_cap_rank":8,"price_change_percentage_24h":null},{"id":"tron","symbol":"trx","name":"TRON","image":"https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311","current_price":0.285834,"market_cap":27185380073,"market_cap_rank":9,"price_change_percentage_24h":-0.12871},{"id":"zcash","symbol":"zec","name":"Zcash","image":"https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558","current_price":932.75,"market_cap":15950647002,"market_cap_rank":10,"price_change_percentage_24h":13.30877},{"id":"hyperliquid","symbol":"hype","name":"Hyperliquid","image":"https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300","current_price":65.69,"market_cap":15429671913,"market_cap_rank":11,"price_change_percentage_24h":-4.76384},{"id":"leo-token","symbol":"leo","name":"LEO Token","image":"https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607","current_price":8.98,"market_cap":8261822192,"market_cap_rank":12,"price_change_percentage_24h":-0.02372},{"id":"usds","symbol":"usds","name":"USDS","image":"https://coin-images.coingecko.com/coins/images/39926/large/usds.webp?1726666683","current_price":1.0,"market_cap":7814999989,"market_cap_rank":13,"price_change_percentage_24h":-0.00176},{"id":"monero","symbol":"xmr","name":"Monero","image":"https://coin-images.coingecko.com/coins/images/69/large/monero_logo.png?1696501460","current_price":400.55,"market_cap":7550612626,"market_cap_rank":14,"price_change_percentage_24h":2.43768},{"id":"dogecoin","symbol":"doge","name":"Dogecoin","image":"https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png?1696501409","current_price":0.04640926,"market_cap":7295748071,"market_cap_rank":15,"price_change_percentage_24h":-2.24265},{"id":"whitebit","symbol":"wbt","name":"WhiteBIT Coin","image":"https://coin-images.coingecko.com/coins/images/27045/large/wbt_token.png?1696526096","current_price":49.7,"market_cap":5887653404,"market_cap_rank":16,"price_change_percentage_24h":-0.52949},{"id":"chainlink","symbol":"link","name":"Chainlink","image":"https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405","current_price":7.45,"market_cap":5797328355,"market_cap_rank":17,"price_change_percentage_24h":-2.98276},{"id":"ethena-usde","symbol":"usde","name":"Ethena USDe","image":"https://coin-images.coingecko.com/coins/images/33613/large/usde.png?1733810059","current_price":0.999592,"market_cap":4807748198,"market_cap_rank":18,"price_change_percentage_24h":0.01179},{"id":"cardano","symbol":"ada","name":"Cardano","image":"https://coin-images.coingecko.com/coins/images/975/large/cardano.png?1696502090","current_price":0.123813,"market_cap":4658006934,"market_cap_rank":19,"price_change_percentage_24h":-0.38072},{"id":"dai","symbol":"dai","name":"Dai","image":"https://coin-images.coingecko.com/coins/images/9956/large/Badge_Dai.png?1696509996","current_price":1.0,"market_cap":4273654309,"market_cap_rank":20,"price_change_percentage_24h":0.00128},{"id":"canton-network","symbol":"cc","name":"Canton","image":"https://coin-images.coingecko.com/coins/images/70468/large/Canton-Ticker_%281%29.png?1762826299","current_price":0.097262,"market_cap":3920007176,"market_cap_rank":21,"price_change_percentage_24h":9.64212},{"id":"stellar","symbol":"xlm","name":"Stellar","image":"https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350","current_price":0.109029,"market_cap":3900900715,"market_cap_rank":22,"price_change_percentage_24h":-2.35053},{"id":"bitcoin-cash","symbol":"bch","name":"Bitcoin Cash","image":"https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932","current_price":180.57,"market_cap":3636175929,"market_cap_rank":23,"price_change_percentage_24h":-2.81636},{"id":"ripple-usd","symbol":"rlusd","name":"Ripple USD","image":"https://coin-images.coingecko.com/coins/images/39651/large/RLUSD_200x200_%281%29.png?1727376633","current_price":0.999776,"market_cap":3122042117,"market_cap_rank":24,"price_change_percentage_24h":-0.0134},{"id":"litecoin","symbol":"ltc","name":"Litecoin","image":"https://coin-images.coingecko.com/coins/images/2/large/litecoin.png?1696501400","current_price":39.47,"market_cap":3078242262,"market_cap_rank":25,"price_change_percentage_24h":-0.67889},{"id":"the-open-network","symbol":"gram","name":"Gram (prev. Toncoin)","image":"https://coin-images.coingecko.com/coins/images/17980/large/Gram_Circular_Badge.png?1781524778","current_price":0.67708,"market_cap":1994571917,"market_cap_rank":37,"price_change_percentage_24h":-3.8284}],"gifts":{"date":"2026-12-29","unit":"GRAM","source":"fragment.com","rate":{"usd":0.6912,"eur":0.6471},"floors":{"algorithmcup":{"floor_gram":3000.0,"floor_fixed_gram":3000.0,"floor_usd":2073.6,"floor_eur":1941.3,"lots_seen":15,"auctions_seen":0},"artisanbrick":{"floor_gram":133.0,"floor_fixed_gram":133.0,"floor_usd":91.93,"floor_eur":86.06,"lots_seen":60,"auctions_seen":1},"astralshard":{"floor_gram":197.0,"floor_fixed_gram":197.0,"floor_usd":136.17,"floor_eur":127.48,"lots_seen":60,"auctions_seen":0},"bdaycandle":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":4},"berrybox":{"floor_gram":19.0,"floor_fixed_gram":null,"floor_usd":13.13,"floor_eur":12.29,"lots_seen":60,"auctions_seen":60},"bigyear":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":7},"blingbinky":{"floor_gram":44.0,"floor_fixed_gram":44.0,"floor_usd":30.41,"floor_eur":28.47,"lots_seen":60,"auctions_seen":5},"bondedring":{"floor_gram":71.0,"floor_fixed_gram":71.0,"floor_usd":49.08,"floor_eur":45.94,"lots_seen":60,"auctions_seen":0},"bowtie":{"floor_gram":11.0,"floor_fixed_gram":11.0,"floor_usd":7.6,"floor_eur":7.12,"lots_seen":60,"auctions_seen":7},"bunnymuffin":{"floor_gram":18.0,"floor_fixed_gram":18.0,"floor_usd":12.44,"floor_eur":11.65,"lots_seen":60,"auctions_seen":1},"candycane":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":20},"chillflame":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":32},"cloverpin":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":8},"cookieheart":{"floor_gram":11.0,"floor_fixed_gram":11.0,"floor_usd":7.6,"floor_eur":7.12,"lots_seen":60,"auctions_seen":3},"creamybowl":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":28},"crystalball":{"floor_gram":24.0,"floor_fixed_gram":25.0,"floor_usd":16.59,"floor_eur":15.53,"lots_seen":60,"auctions_seen":4},"cupidcharm":{"floor_gram":39.0,"floor_fixed_gram":39.0,"floor_usd":26.96,"floor_eur":25.24,"lots_seen":60,"auctions_seen":5},"deskcalendar":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":4},"diamondring":{"floor_gram":66.0,"floor_fixed_gram":66.0,"floor_usd":45.62,"floor_eur":42.71,"lots_seen":60,"auctions_seen":5},"durovscap":{"floor_gram":637.0,"floor_fixed_gram":null,"floor_usd":440.29,"floor_eur":412.2,"lots_seen":60,"auctions_seen":60},"durovsglasses":{"floor_gram":298.0,"floor_fixed_gram":298.0,"floor_usd":205.98,"floor_eur":192.84,"lots_seen":60,"auctions_seen":0},"easteregg":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":10},"electricskull":{"floor_gram":49.0,"floor_fixed_gram":49.0,"floor_usd":33.87,"floor_eur":31.71,"lots_seen":60,"auctions_seen":2},"eternalcandle":{"floor_gram":13.0,"floor_fixed_gram":13.0,"floor_usd":8.99,"floor_eur":8.41,"lots_seen":60,"auctions_seen":3},"eternalrose":{"floor_gram":55.0,"floor_fixed_gram":null,"floor_usd":38.02,"floor_eur":35.59,"lots_seen":42,"auctions_seen":42},"evileye":{"floor_gram":17.0,"floor_fixed_gram":null,"floor_usd":11.75,"floor_eur":11.0,"lots_seen":60,"auctions_seen":60},"faithamulet":{"floor_gram":12.0,"floor_fixed_gram":12.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":44},"finepen":{"floor_gram":15.0,"floor_fixed_gram":15.0,"floor_usd":10.37,"floor_eur":9.71,"lots_seen":60,"auctions_seen":3},"flyingbroom":{"floor_gram":20.0,"floor_fixed_gram":20.0,"floor_usd":13.82,"floor_eur":12.94,"lots_seen":60,"auctions_seen":2},"freshsocks":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":14},"gemsignet":{"floor_gram":105.0,"floor_fixed_gram":105.0,"floor_usd":72.58,"floor_eur":67.95,"lots_seen":60,"auctions_seen":4},"genielamp":{"floor_gram":75.0,"floor_fixed_gram":75.0,"floor_usd":51.84,"floor_eur":48.53,"lots_seen":60,"auctions_seen":7},"gingercookie":{"floor_gram":12.0,"floor_fixed_gram":13.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":29},"hangingstar":{"floor_gram":18.0,"floor_fixed_gram":18.0,"floor_usd":12.44,"floor_eur":11.65,"lots_seen":60,"auctions_seen":3},"happybrownie":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":5},"heartlocket":{"floor_gram":1778.0,"floor_fixed_gram":1778.0,"floor_usd":1228.95,"floor_eur":1150.54,"lots_seen":32,"auctions_seen":0},"heroichelmet":{"floor_gram":264.0,"floor_fixed_gram":264.0,"floor_usd":182.48,"floor_eur":170.83,"lots_seen":60,"auctions_seen":0},"hexpot":{"floor_gram":10.0,"floor_fixed_gram":null,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":60},"hoarsehorse":{"floor_gram":196.0,"floor_fixed_gram":196.0,"floor_usd":135.48,"floor_eur":126.83,"lots_seen":60,"auctions_seen":0},"holidaydrink":{"floor_gram":12.0,"floor_fixed_gram":12.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":4},"homemadecake":{"floor_gram":10.0,"floor_fixed_gram":null,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":60},"hypnolollipop":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":15},"icecream":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":23},"inputkey":{"floor_gram":12.0,"floor_fixed_gram":12.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":14},"instantramen":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":40},"intelligencecup":{"floor_gram":3499.0,"floor_fixed_gram":3499.0,"floor_usd":2418.51,"floor_eur":2264.2,"lots_seen":7,"auctions_seen":0},"iongem":{"floor_gram":138.0,"floor_fixed_gram":138.0,"floor_usd":95.39,"floor_eur":89.3,"lots_seen":60,"auctions_seen":0},"ionicdryer":{"floor_gram":27.0,"floor_fixed_gram":28.0,"floor_usd":18.66,"floor_eur":17.47,"lots_seen":60,"auctions_seen":3},"jackinthebox":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":8},"jellybunny":{"floor_gram":17.0,"floor_fixed_gram":null,"floor_usd":11.75,"floor_eur":11.0,"lots_seen":60,"auctions_seen":60},"jesterhat":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":11},"jinglebells":{"floor_gram":18.0,"floor_fixed_gram":18.0,"floor_usd":12.44,"floor_eur":11.65,"lots_seen":60,"auctions_seen":9},"jollychimp":{"floor_gram":14.0,"floor_fixed_gram":14.0,"floor_usd":9.68,"floor_eur":9.06,"lots_seen":60,"auctions_seen":15},"joyfulbundle":{"floor_gram":20.0,"floor_fixed_gram":20.0,"floor_usd":13.82,"floor_eur":12.94,"lots_seen":60,"auctions_seen":8},"khabibspapakha":{"floor_gram":48.0,"floor_fixed_gram":48.0,"floor_usd":33.18,"floor_eur":31.06,"lots_seen":60,"auctions_seen":1},"kissedfrog":{"floor_gram":99.0,"floor_fixed_gram":null,"floor_usd":68.43,"floor_eur":64.06,"lots_seen":60,"auctions_seen":60},"libertyfigure":{"floor_gram":11.0,"floor_fixed_gram":11.0,"floor_usd":7.6,"floor_eur":7.12,"lots_seen":60,"auctions_seen":40},"lightsword":{"floor_gram":14.0,"floor_fixed_gram":14.0,"floor_usd":9.68,"floor_eur":9.06,"lots_seen":60,"auctions_seen":3},"lolpop":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":23},"lootbag":{"floor_gram":235.0,"floor_fixed_gram":235.0,"floor_usd":162.43,"floor_eur":152.07,"lots_seen":60,"auctions_seen":3},"lovecandle":{"floor_gram":21.0,"floor_fixed_gram":21.0,"floor_usd":14.52,"floor_eur":13.59,"lots_seen":60,"auctions_seen":3},"lovepotion":{"floor_gram":28.0,"floor_fixed_gram":28.0,"floor_usd":19.35,"floor_eur":18.12,"lots_seen":60,"auctions_seen":4},"lowrider":{"floor_gram":135.0,"floor_fixed_gram":135.0,"floor_usd":93.31,"floor_eur":87.36,"lots_seen":60,"auctions_seen":6},"luckylocket":{"floor_gram":20.0,"floor_fixed_gram":20.0,"floor_usd":13.82,"floor_eur":12.94,"lots_seen":60,"auctions_seen":7},"lunarsnake":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":6},"lushbouquet":{"floor_gram":12.0,"floor_fixed_gram":13.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":19},"madpumpkin":{"floor_gram":20.0,"floor_fixed_gram":20.0,"floor_usd":13.82,"floor_eur":12.94,"lots_seen":60,"auctions_seen":9},"magicpotion":{"floor_gram":100.0,"floor_fixed_gram":null,"floor_usd":69.12,"floor_eur":64.71,"lots_seen":36,"auctions_seen":36},"mightyarm":{"floor_gram":189.0,"floor_fixed_gram":189.0,"floor_usd":130.64,"floor_eur":122.3,"lots_seen":60,"auctions_seen":2},"minioscar":{"floor_gram":122.0,"floor_fixed_gram":122.0,"floor_usd":84.33,"floor_eur":78.95,"lots_seen":60,"auctions_seen":1},"miragelamp":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":3},"moneypot":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":51},"moodpack":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":5},"moonpendant":{"floor_gram":13.0,"floor_fixed_gram":13.0,"floor_usd":8.99,"floor_eur":8.41,"lots_seen":60,"auctions_seen":3},"moussecake":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":22},"mythmask":{"floor_gram":16.0,"floor_fixed_gram":16.0,"floor_usd":11.06,"floor_eur":10.35,"lots_seen":60,"auctions_seen":4},"nailbracelet":{"floor_gram":190.0,"floor_fixed_gram":190.0,"floor_usd":131.33,"floor_eur":122.95,"lots_seen":60,"auctions_seen":2},"nekohelmet":{"floor_gram":67.0,"floor_fixed_gram":67.0,"floor_usd":46.31,"floor_eur":43.36,"lots_seen":60,"auctions_seen":2},"partysparkler":{"floor_gram":11.0,"floor_fixed_gram":11.0,"floor_usd":7.6,"floor_eur":7.12,"lots_seen":60,"auctions_seen":11},"perfumebottle":{"floor_gram":182.0,"floor_fixed_gram":null,"floor_usd":125.8,"floor_eur":117.77,"lots_seen":27,"auctions_seen":27},"petsnake":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":7},"plushpepe":{"floor_gram":9999.0,"floor_fixed_gram":null,"floor_usd":6911.31,"floor_eur":6470.35,"lots_seen":56,"auctions_seen":56},"poolfloat":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":10},"preciouspeach":{"floor_gram":360.0,"floor_fixed_gram":null,"floor_usd":248.83,"floor_eur":232.96,"lots_seen":37,"auctions_seen":37},"prettyposy":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":41},"rarebird":{"floor_gram":55.0,"floor_fixed_gram":55.0,"floor_usd":38.02,"floor_eur":35.59,"lots_seen":60,"auctions_seen":1},"recordplayer":{"floor_gram":23.0,"floor_fixed_gram":23.0,"floor_usd":15.9,"floor_eur":14.88,"lots_seen":60,"auctions_seen":2},"resistancedog":{"floor_gram":710.0,"floor_fixed_gram":710.0,"floor_usd":490.75,"floor_eur":459.44,"lots_seen":60,"auctions_seen":4},"restlessjar":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":12},"sakuraflower":{"floor_gram":19.0,"floor_fixed_gram":20.0,"floor_usd":13.13,"floor_eur":12.29,"lots_seen":60,"auctions_seen":4},"santahat":{"floor_gram":15.0,"floor_fixed_gram":null,"floor_usd":10.37,"floor_eur":9.71,"lots_seen":60,"auctions_seen":60},"scaredcat":{"floor_gram":372.0,"floor_fixed_gram":null,"floor_usd":257.13,"floor_eur":240.72,"lots_seen":60,"auctions_seen":60},"sharptongue":{"floor_gram":88.0,"floor_fixed_gram":null,"floor_usd":60.83,"floor_eur":56.94,"lots_seen":47,"auctions_seen":47},"signetring":{"floor_gram":58.0,"floor_fixed_gram":null,"floor_usd":40.09,"floor_eur":37.53,"lots_seen":60,"auctions_seen":60},"skullflower":{"floor_gram":23.0,"floor_fixed_gram":null,"floor_usd":15.9,"floor_eur":14.88,"lots_seen":60,"auctions_seen":60},"skystilettos":{"floor_gram":46.0,"floor_fixed_gram":47.0,"floor_usd":31.8,"floor_eur":29.77,"lots_seen":60,"auctions_seen":1},"sleighbell":{"floor_gram":27.0,"floor_fixed_gram":27.0,"floor_usd":18.66,"floor_eur":17.47,"lots_seen":60,"auctions_seen":15},"snakebox":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":22},"snoopcigar":{"floor_gram":28.0,"floor_fixed_gram":29.0,"floor_usd":19.35,"floor_eur":18.12,"lots_seen":60,"auctions_seen":28},"snoopdogg":{"floor_gram":12.0,"floor_fixed_gram":12.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":41},"snowglobe":{"floor_gram":15.0,"floor_fixed_gram":15.0,"floor_usd":10.37,"floor_eur":9.71,"lots_seen":60,"auctions_seen":5},"snowmittens":{"floor_gram":15.0,"floor_fixed_gram":15.0,"floor_usd":10.37,"floor_eur":9.71,"lots_seen":60,"auctions_seen":0},"spicedwine":{"floor_gram":10.0,"floor_fixed_gram":null,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":60},"springbasket":{"floor_gram":11.0,"floor_fixed_gram":11.0,"floor_usd":7.6,"floor_eur":7.12,"lots_seen":60,"auctions_seen":4},"spyagaric":{"floor_gram":13.0,"floor_fixed_gram":null,"floor_usd":8.99,"floor_eur":8.41,"lots_seen":60,"auctions_seen":60},"starnotepad":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":6},"stellarrocket":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":5},"surgeboard":{"floor_gram":12.0,"floor_fixed_gram":12.0,"floor_usd":8.29,"floor_eur":7.77,"lots_seen":60,"auctions_seen":3},"swagbag":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":19},"swisswatch":{"floor_gram":100.0,"floor_fixed_gram":100.0,"floor_usd":69.12,"floor_eur":64.71,"lots_seen":60,"auctions_seen":9},"tamagadget":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":7},"timelessbook":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":10},"tophat":{"floor_gram":19.0,"floor_fixed_gram":19.0,"floor_usd":13.13,"floor_eur":12.29,"lots_seen":60,"auctions_seen":20},"toybear":{"floor_gram":50.0,"floor_fixed_gram":50.0,"floor_usd":34.56,"floor_eur":32.36,"lots_seen":60,"auctions_seen":3},"trappedheart":{"floor_gram":32.0,"floor_fixed_gram":null,"floor_usd":22.12,"floor_eur":20.71,"lots_seen":60,"auctions_seen":60},"ufcstrike":{"floor_gram":34.0,"floor_fixed_gram":36.0,"floor_usd":23.5,"floor_eur":22.0,"lots_seen":60,"auctions_seen":3},"valentinebox":{"floor_gram":25.0,"floor_fixed_gram":25.0,"floor_usd":17.28,"floor_eur":16.18,"lots_seen":60,"auctions_seen":1},"vicecream":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":27},"victorymedal":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":11},"vintagecigar":{"floor_gram":77.0,"floor_fixed_gram":null,"floor_usd":53.22,"floor_eur":49.83,"lots_seen":60,"auctions_seen":60},"voodoodoll":{"floor_gram":98.0,"floor_fixed_gram":98.0,"floor_usd":67.74,"floor_eur":63.42,"lots_seen":60,"auctions_seen":2},"westsidesign":{"floor_gram":247.0,"floor_fixed_gram":247.0,"floor_usd":170.73,"floor_eur":159.83,"lots_seen":60,"auctions_seen":2},"whipcupcake":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":7},"winterwreath":{"floor_gram":11.0,"floor_fixed_gram":11.0,"floor_usd":7.6,"floor_eur":7.12,"lots_seen":60,"auctions_seen":13},"witchhat":{"floor_gram":10.0,"floor_fixed_gram":10.0,"floor_usd":6.91,"floor_eur":6.47,"lots_seen":60,"auctions_seen":2},"xmasstocking":{"floor_gram":9.0,"floor_fixed_gram":9.0,"floor_usd":6.22,"floor_eur":5.82,"lots_seen":60,"auctions_seen":20}}},"fng":{"value":"10","value_classification":"Extreme Fear","timestamp":"1798588800","time_until_update":"62026"},"global":{"active_cryptocurrencies":20522,"upcoming_icos":0,"ongoing_icos":49,"ended_icos":3376,"markets":1524,"total_market_cap":{"btc":37066544.39053928,"eth":1146693074.4900155,"ltc":45692213952.29046,"bch":9974332825.126492,"bnb":3931038844.0790114,"eos":33233607141376.965,"xrp":2391080016607.744,"xlm":16516448615884.844,"link":241484185897.61972,"dot":3400624382349.8115,"yfi":1268866521.5891793,"sol":30019988196.307796,"usd":1799313007997.974,"aed":6607977021872.56,"ars":2931937363020506.5,"aud":2772079198137.9346,"bdt":226342807517792.28,"bhd":681887449954.0002,"bmd":1799313007997.974,"brl":10211641114290.902,"cad":2594888251049.3184,"chf":1560450607560.227,"clp":1845699297344161.8,"cny":11989002503591.3,"czk":41463363558366.29,"dkk":12658377530887.68,"eur":1693382053278.1094,"gbp":1413621268168.5684,"gel":4646912971707.6,"hkd":14109025062134.834,"huf":617398272434344.9,"idr":3.3268717217845704e+16,"ils":5962176593606.963,"inr":168497857779181.6,"jpy":292247117728542.94,"krw":2399436916521705.0,"kwd":561844483312.4072,"lkr":601383888253459.4,"mmk":3778467351145343.5,"mxn":35840857675783.164,"myr":7480283968149.976,"ngn":2504535748352700.5,"nok":18011842935262.92,"nzd":3350536738453.1875,"php":115721025792946.72,"pkr":499966326684230.8,"pln":7501861329741.89,"rub":147535972793411.66,"sar":6756866574658.376,"sek":19018497386595.51,"sgd":2340141515376.9653,"thb":61086676621531.22,"try":93027899408897.42,"twd":59481505888470.19,"uah":81225393899272.12,"vef":1.703971542926828e+20,"vnd":4.682053421424705e+16,"zar":32207310592927.99,"xdr":1318745292569.843,"xag":43238697121.90666,"xau":504221484.2312721,"bits":37066544390539.28,"sats":3706654439053928.0},"total_volume":{"btc":1120940.790880408,"eth":34677498.61635331,"ltc":1381792322.076563,"bch":301636872.53121454,"bnb":118879757.02391669,"eos":1005027754418.1365,"xrp":72309387587.7656,"xlm":499479012096.71454,"link":7302797678.49843,"dot":102839329840.82892,"yfi":38372183.4775317,"sol":907843713.6313852,"usd":54413579128.82341,"aed":199833869350.60397,"ars":88665621264518.66,"aud":83831301240.39746,"bdt":6844902589134.899,"bhd":20621168496.02934,"bmd":54413579128.82341,"brl":308813385629.8115,"cad":78472815208.52834,"chf":47190067672.31385,"clp":55816361198764.48,"cny":362563119093.26324,"czk":1253906354203.8694,"dkk":382805895560.0307,"eur":51210088484.772194,"gbp":42749756374.66447,"gel":140528727112.41586,"hkd":426675374566.0082,"huf":18670931406473.176,"idr":1006089529059712.9,"ils":180304019597.5822,"inr":5095595639308.052,"jpy":8837935142472.191,"krw":72562111173222.2,"kwd":16990912150.87075,"lkr":18186635479665.223,"mmk":114265795491572.66,"mxn":1083874421247.068,"myr":226213572512.2575,"ngn":75740437332574.47,"nok":544701692511.17395,"nzd":101324613967.36465,"php":3499555200159.044,"pkr":15119635748673.586,"pln":226866100153.17044,"rub":4461680816099.164,"sar":204336484196.35587,"sek":575144239972.0602,"sgd":70768940675.46951,"thb":1847341011423.555,"try":2813285372346.935,"twd":1798798548655.5725,"uah":2456362166316.796,"vef":5.153032850436474e+18,"vnd":1415914202807555.2,"zar":973991204245.689,"xdr":39880582760.78074,"xag":1307594763.5636425,"xau":15248317.27927018,"bits":1120940790880.408,"sats":112094079088040.8},"market_cap_percentage":{"btc":54.21603338478219,"eth":10.66979137604941,"usdt":9.382746724345477,"usdc":3.8307299526069816,"bnb":3.345366105147466,"xrp":2.6660176281527432,"sol":1.9880113501903014,"figr_heloc":1.6625595531930166,"trx":1.507101356815713,"zec":0.8854627469695474},"market_cap_change_percentage_24h_usd":-1.7168542890257148,"volume_change_percentage_24h_usd":1.9992570191695542,"updated_at":1798612732,"fear_and_greed_index":{"value":20,"sentiment":"extreme_fear"}}};
+/* Iran market snapshot, baked in like SNAPSHOT above: free-market dollar,
+   18k gold gram, Emami coin (TGJU) and Tether (Nobitex), all in Toman.
+   Used only when the base currency is Toman (and for USD/gold-gram/USDT
+   <-> Toman conversion); replaced by the live feed when it succeeds. */
+var IRAN_SNAPSHOT = {"asOf":"2026-12-30T07:59:33Z","usd":291540,"usdChg":0.29,
+  "gold18":25253900,"gold18Chg":0.16,"coin":254750000,"coinChg":0.5,
+  "usdt":297997,"usdtChg":1.05};
 var state = { lang:(tgDefaultLang() || "fa"), base:"USD", tab:"prices", theme:"auto", favs:{},
-  rates:SNAPSHOT.rates, goldOz:SNAPSHOT.goldOz, crypto:SNAPSHOT.crypto,
+  rates:SNAPSHOT.rates, goldOz:SNAPSHOT.goldOz, crypto:SNAPSHOT.crypto, iran:IRAN_SNAPSHOT,
   gifts:SNAPSHOT.gifts, fng:SNAPSHOT.fng, global:SNAPSHOT.global,
   err:{}, cryptoQ:"", giftQ:"", convAmt:"100", convFrom:"USD", convTo:"TOMAN",
   updatedAt:new Date(SNAPSHOT.asOf), loading:false, anyOk:true, liveOk:false };
@@ -643,8 +660,33 @@ function unitUsd(code){ /* USD value of 1 unit, for converter */
   if (code==="BTC"){ var b=coin("bitcoin"); return b?b.current_price:null; }
   if (code==="ETH"){ var e=coin("ethereum"); return e?e.current_price:null; }
   if (code==="GRAM") return gramUsd();
+  if (code==="USDT"){ var u=coin("tether"); return u?u.current_price:null; }
   var r = rateOf(code);
   return r ? 1/r : null;
+}
+function iranT(){ return IRAN_T[state.lang]; }
+/* Iran market prices apply only with a Toman base; every other base is global. */
+function iranMode(){
+  return state.base==="TOMAN" && !!(state.iran && state.iran.usd && state.iran.gold18);
+}
+function convRate(from, to){ /* units of `to` per 1 `from` */
+  if (state.iran) {
+    if (from==="USD" && to==="TOMAN" && state.iran.usd) return state.iran.usd;
+    if (from==="TOMAN" && to==="USD" && state.iran.usd) return 1/state.iran.usd;
+    if (from==="GOLD_GRAM" && to==="TOMAN" && state.iran.gold18) return state.iran.gold18;
+    if (from==="TOMAN" && to==="GOLD_GRAM" && state.iran.gold18) return 1/state.iran.gold18;
+    if (from==="USDT" && to==="TOMAN" && state.iran.usdt) return state.iran.usdt;
+    if (from==="TOMAN" && to==="USDT" && state.iran.usdt) return 1/state.iran.usdt;
+  }
+  var f = unitUsd(from), tt = unitUsd(to);
+  return (f!=null && tt) ? f/tt : null;
+}
+/* Coin price in the base currency; Tether switches to the Iran market
+   price when the base is Toman, everything else stays global. */
+function coinInBase(c){
+  if (c.id==="tether" && iranMode() && state.iran.usdt)
+    return { value:state.iran.usdt, chg:state.iran.usdtChg, exact:true };
+  return { value:usdToBase(c.current_price), chg:c.price_change_percentage_24h, exact:false };
 }
 
 /* ---------- Fetch ---------- */
@@ -704,7 +746,28 @@ function loadAll(){
     }).catch(function(){ if (!state.fng) state.err.fng = true; }),
     getJSON("https://api.coingecko.com/api/v3/global").then(function(d){
       if (!d.data) throw new Error("global"); state.global = d.data; ok();
-    }).catch(function(){ if (!state.global) state.err.global = true; })
+    }).catch(function(){ if (!state.global) state.err.global = true; }),
+    getJSON("https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json")
+    .then(function(d){
+      if (!d.data || !d.data.length) throw new Error("iran");
+      var prev = state.iran || {};
+      var next = { usd:prev.usd||null, usdChg:prev.usdChg!=null?prev.usdChg:null,
+        gold18:prev.gold18||null, gold18Chg:prev.gold18Chg!=null?prev.gold18Chg:null,
+        coin:prev.coin||null, coinChg:prev.coinChg!=null?prev.coinChg:null,
+        usdt:prev.usdt||null, usdtChg:prev.usdtChg!=null?prev.usdtChg:null };
+      var found = false;
+      d.data.forEach(function(row){
+        var price = Number(row.price);
+        var chg = row.change_pct==null ? null : Number(row.change_pct);
+        if (!(price>0)) return;
+        if (row.symbol==="USD_IRR_FREE"){ next.usd=price; next.usdChg=isFinite(chg)?chg:null; found=true; }
+        else if (row.symbol==="GOLD_18K_IRR"){ next.gold18=price; next.gold18Chg=isFinite(chg)?chg:null; found=true; }
+        else if (row.symbol==="COIN_EMAMI_IRR"){ next.coin=price; next.coinChg=isFinite(chg)?chg:null; found=true; }
+        else if (row.symbol==="USDT_IRR"){ next.usdt=price; next.usdtChg=isFinite(chg)?chg:null; found=true; }
+      });
+      if (!found) throw new Error("iran");
+      state.iran = next; ok();
+    }).catch(function(){ if (!state.iran) state.err.iran = true; })
   ];
   Promise.all(jobs).then(function(){
     state.loading = false;
@@ -721,15 +784,16 @@ function skeleton(n){
   for (var i=0;i<(n||6);i++) h += '<div class="skl-tile"></div>';
   return h + "</div>";
 }
-function priceHtml(value){
-  var v = (value!=null && Math.abs(value)>=1000000) ? fmtCompact(value) : fmt(value);
+function priceHtml(value, exact){
+  var v = (!exact && value!=null && Math.abs(value)>=1000000) ? fmtCompact(value)
+    : fmt(value, exact ? 0 : null);
   var total = v.length + unitLabel().length;
   var cls = total>15 ? " xlong" : (total>11 ? " long" : "");
   return '<div class="tile-price'+cls+'"><bdi>'+esc(v)+
     '</bdi> <small>'+esc(unitLabel())+"</small></div>";
 }
-function footHtml(value, chg){
-  return '<div class="tile-foot">' + priceHtml(value) +
+function footHtml(value, chg, exact){
+  return '<div class="tile-foot">' + priceHtml(value, exact) +
     (chg!=null ? '<span class="pill '+pctCls(chg)+'">'+fmtPct(chg)+"</span>" : "") + "</div>";
 }
 function errBox(){
@@ -787,14 +851,14 @@ function renderChrome(){
 }
 function renderHero(){
   var btc = coin("bitcoin"), gram = coin("the-open-network");
-  function tile(icon, code, name, value, chg, wide){
-    var per = state.lang==="en" ? "in "+state.base :
-      ({fa:"به ",ar:"بـ ",ru:"в "})[state.lang]+unitLabel();
+  function tile(icon, code, name, value, chg, wide, sub, exact){
+    var per = sub || (state.lang==="en" ? "in "+state.base :
+      ({fa:"به ",ar:"بـ ",ru:"в "})[state.lang]+unitLabel());
     return '<div class="hero-tile'+(wide?" wide":"")+'">' +
       '<div class="tile-top">'+icon+'<span class="tile-code">'+esc(code)+"</span></div>" +
       '<div class="tile-name">'+esc(name)+"</div>" +
       '<div class="tile-sub">'+esc(per)+"</div>" +
-      footHtml(value, chg) +
+      footHtml(value, chg, exact) +
       "</div>";
   }
   var btcName = btc ? coinName(btc) : (state.lang==="en" ? "Bitcoin" : COIN_NAMES.bitcoin[state.lang]);
@@ -805,8 +869,12 @@ function renderHero(){
          btc ? usdToBase(btc.current_price) : null,
          btc ? btc.price_change_percentage_24h : null, true) +
     tile('<div class="badge gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 16l1.7-5.5h7.6L17.5 16z"/><path d="M4 19.5h16"/></svg></div>',
-         state.lang==="en" ? "XAU" : "", t().goldGram,
-         state.goldOz ? usdToBase(state.goldOz/31.1034768) : null, null, false) +
+         state.lang==="en" ? (iranMode() ? "18K" : "XAU") : "",
+         iranMode() ? iranT().gold18 : t().goldGram,
+         iranMode() ? state.iran.gold18
+           : (state.goldOz ? usdToBase(state.goldOz/31.1034768) : null),
+         iranMode() ? state.iran.gold18Chg : null, false,
+         iranMode() ? iranT().market : null, iranMode()) +
     tile(gram ? coinTile(gram) : '<div class="badge">G</div>',
          state.lang==="en" ? "GRAM" : "", gramName,
          gram ? usdToBase(gram.current_price) : null,
@@ -816,19 +884,37 @@ function renderHero(){
 /* ---------- Row builders (shared by lists & favorites) ---------- */
 function goldRow(kind){
   var gram = kind === "gram";
+  var iran = iranMode();
+  var name, sub = "", value, chg = null;
+  if (iran && gram) {
+    name = iranT().gold18; sub = iranT().market;
+    value = state.iran.gold18; chg = state.iran.gold18Chg;
+  } else if (iran) { /* ounce slot becomes the Emami coin; no global gold in Toman mode */
+    name = iranT().coin; sub = iranT().market;
+    value = state.iran.coin; chg = state.iran.coinChg;
+  } else {
+    name = gram ? t().goldGram : t().goldOz;
+    value = usdToBase(gram ? state.goldOz/31.1034768 : state.goldOz);
+  }
+  var code = state.lang==="en" ? (iran ? (gram ? "18K" : "") : "XAU") : "";
   return '<div class="tile"><div class="tile-top"><div class="badge gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6.5 16l1.7-5.5h7.6L17.5 16z"/><path d="M4 19.5h16"/></svg></div>' +
-    '<span class="tile-code">'+esc(state.lang==="en" ? "XAU" : "")+"</span>" +
+    '<span class="tile-code">'+esc(code)+"</span>" +
     starBtn("gold:"+kind) + "</div>" +
-    '<div class="tile-name">'+esc(gram ? t().goldGram : t().goldOz)+"</div>" +
-    priceHtml(usdToBase(gram ? state.goldOz/31.1034768 : state.goldOz)) + "</div>";
+    '<div class="tile-name">'+esc(name)+"</div>" +
+    (sub ? '<div class="tile-sub">'+esc(sub)+"</div>" : "") +
+    footHtml(value, chg, iran) + "</div>";
 }
 function fiatRow(code){
+  var iranUsd = code==="USD" && iranMode();
   return '<div class="tile"><div class="tile-top">'+flagTile(code)+
     '<span class="tile-code">'+esc(state.lang==="en" ? code : "")+"</span>" + starBtn("fiat:"+code) + "</div>" +
     '<div class="tile-name">'+esc(NAMES[code][state.lang])+"</div>" +
-    priceHtml(fiatInBase(code)) + "</div>";
+    (iranUsd ? '<div class="tile-sub">'+esc(iranT().free)+"</div>" : "") +
+    (iranUsd ? footHtml(state.iran.usd, state.iran.usdChg, true)
+             : priceHtml(fiatInBase(code))) + "</div>";
 }
 function cryptoRow(c, rank){
+  var priced = coinInBase(c);
   var sub = (state.lang==="en" ? c.symbol.toUpperCase()+" · " : "") +
     t().mcap+" "+fmtCompact(usdToBase(c.market_cap));
   return '<div class="tile crypto-tile"><div class="tile-top">'+coinTile(c)+
@@ -837,7 +923,7 @@ function cryptoRow(c, rank){
     starBtn("crypto:"+c.id) + "</div>" +
     '<div class="tile-name">'+esc(coinName(c))+"</div>" +
     '<div class="tile-sub">'+esc(sub)+"</div>" +
-    footHtml(usdToBase(c.current_price), c.price_change_percentage_24h) + "</div>";
+    footHtml(priced.value, priced.chg, priced.exact) + "</div>";
 }
 function giftRow(g, rank){
   var gUsd = gramUsd();
@@ -875,7 +961,7 @@ function renderFavorites(){
     return;
   }
   var fiatRows = "", cryptoRows = "", giftRows = "";
-  if (state.goldOz) {
+  if (state.goldOz || iranMode()) {
     if (state.favs["gold:gram"]) fiatRows += goldRow("gram");
     if (state.favs["gold:oz"]) fiatRows += goldRow("oz");
   }
@@ -899,11 +985,11 @@ function renderPrices(){
   if (state.loading && !state.rates) { el.innerHTML = h + skeleton(8); return; }
   if (state.err.rates && !state.rates) { el.innerHTML = h + errBox(); return; }
   h += '<div class="tile-grid">';
-  if (state.goldOz) h += goldRow("gram") + goldRow("oz");
+  if (state.goldOz || iranMode()) h += goldRow("gram") + goldRow("oz");
   FIAT.forEach(function(code){ h += fiatRow(code); });
   h += "</div>";
   if (state.err.gold && !state.goldOz) h += '<p class="note">'+esc(t().err)+"</p>";
-  h += '<p class="note">'+esc(t().fiatNote)+"</p>";
+  h += '<p class="note">'+esc(iranMode() ? iranT().note : t().fiatNote)+"</p>";
   el.innerHTML = h;
 }
 
@@ -1007,7 +1093,7 @@ function renderMarket(){
         '<div class="v" style="font-size:21px">'+esc(coinName(c))+
         (state.lang==="en" ? ' <span style="color:var(--muted);font-size:14px">'+esc(c.symbol.toUpperCase())+"</span>" : "")+"</div>" +
         '<div class="s '+pctCls(c.price_change_percentage_24h)+'">'+fmtPct(c.price_change_percentage_24h)+
-        ' · '+fmt(usdToBase(c.current_price))+" "+unitLabel()+"</div></div>";
+        ' · '+fmt(coinInBase(c).value)+" "+unitLabel()+"</div></div>";
     });
   }
   if (!cards) { el.innerHTML = h + errBox(); return; }
@@ -1023,6 +1109,7 @@ function convOptions(){
   opts.push({v:"BTC", label: en ? "BTC · Bitcoin" : COIN_NAMES.bitcoin[state.lang]});
   opts.push({v:"ETH", label: en ? "ETH · Ethereum" : COIN_NAMES.ethereum[state.lang]});
   opts.push({v:"GRAM", label: en ? "GRAM · Gram" : GRAM_WORD[state.lang]});
+  opts.push({v:"USDT", label: en ? "USDT · Tether" : COIN_NAMES.tether[state.lang]});
   return opts;
 }
 function renderConverter(){
@@ -1037,15 +1124,22 @@ function renderConverter(){
     }).join("") + "</select>";
   }
   var amt = parseFloat(String(state.convAmt).replace(/,/g,"."));
-  var fromUsd = unitUsd(state.convFrom), toUsd = unitUsd(state.convTo);
-  var result = (isFinite(amt) && fromUsd!=null && toUsd) ? amt * fromUsd / toUsd : null;
-  var rate = (fromUsd!=null && toUsd) ? fromUsd / toUsd : null;
+  var rate = convRate(state.convFrom, state.convTo);
+  var result = (isFinite(amt) && rate!=null) ? amt * rate : null;
+  var iranPair = !!state.iran &&
+    ((state.convFrom==="USD" && state.convTo==="TOMAN") ||
+     (state.convFrom==="TOMAN" && state.convTo==="USD") ||
+     (state.convFrom==="GOLD_GRAM" && state.convTo==="TOMAN") ||
+     (state.convFrom==="TOMAN" && state.convTo==="GOLD_GRAM") ||
+     (state.convFrom==="USDT" && state.convTo==="TOMAN") ||
+     (state.convFrom==="TOMAN" && state.convTo==="USDT"));
   function codeLabel(c){
-    if (c==="GOLD_GRAM") return t().goldGram;
+    if (c==="GOLD_GRAM") return iranPair ? iranT().gold18 : t().goldGram;
     if (c==="GOLD_OZ") return t().goldOz;
     if (c==="BTC") return state.lang==="en" ? "BTC" : COIN_NAMES.bitcoin[state.lang];
     if (c==="ETH") return state.lang==="en" ? "ETH" : COIN_NAMES.ethereum[state.lang];
     if (c==="GRAM") return state.lang==="en" ? "GRAM" : GRAM_WORD[state.lang];
+    if (c==="USDT") return state.lang==="en" ? "USDT" : COIN_NAMES.tether[state.lang];
     return shortName(c);
   }
   h += '<div class="conv">' +
@@ -1059,7 +1153,8 @@ function renderConverter(){
     '<div class="conv-result"><div class="r">'+
       (result!=null ? fmt(result)+" "+esc(codeLabel(state.convTo)) : "—")+"</div>" +
       '<div class="rate">'+esc(t().rate)+": "+fmt(1,0)+" "+esc(codeLabel(state.convFrom))+" = "+
-      (rate!=null ? fmt(rate) : "—")+" "+esc(codeLabel(state.convTo))+"</div></div>" +
+      (rate!=null ? fmt(rate) : "—")+" "+esc(codeLabel(state.convTo))+
+      (iranPair ? " · "+esc(iranT().market) : "")+"</div></div>" +
   "</div>";
   el.innerHTML = h;
   var amtEl = document.getElementById("convAmt");
