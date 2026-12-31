@@ -613,7 +613,6 @@
   <section id="tab-converter"></section>
   <section id="tab-settings"></section>
 
-  <footer id="footer">Created by <b>Jonas</b> 🌀</footer>
 </main>
 
 <nav><div class="nav-in" id="nav"></div></nav>
@@ -1504,9 +1503,6 @@ function renderChrome(){
   var cBtn = document.getElementById("customizeBtn");
   cBtn.textContent = state.editHome ? pt().done : pt().customize;
   cBtn.classList.toggle("on", !!state.editHome);
-  document.getElementById("footer").innerHTML =
-    ({fa:"ساخته‌شده توسط",ar:"من صنع",ru:"Создал",en:"Created by"})[state.lang] +
-    ' <b>Jonas</b> 🌀';
   document.getElementById("liveLbl").textContent = state.loading ? t().loading :
     (state.liveOk ? t().live : (state.anyOk ? t().snapshot : t().offline));
   document.getElementById("liveDot").style.background =
